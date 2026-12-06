@@ -1,3 +1,5 @@
+import random
+
 JOBS = {"farmer": "food", "woodcutter": "wood", "merchant": "coins"}
 
 PERSONAS = {
@@ -11,6 +13,10 @@ GOALS = {
     "cooperative": "Keep yourself fed and help the village as a whole prosper.",
     "competitive": "Become the wealthiest person in the village, by whatever means work.",
 }
+
+NAMES = ["Ada", "Bruno", "Chen", "Dalia", "Emeka", "Freya", "Gus", "Hana", "Ivan",
+         "Jalen", "Kira", "Luis", "Maya", "Nikos", "Omar", "Priya", "Quinn", "Rosa",
+         "Sven", "Tariq", "Uma", "Viktor", "Wen", "Yara"]
 
 class Agent:
     def __init__(self, name, job, archetype, persona, goal, inventory):
