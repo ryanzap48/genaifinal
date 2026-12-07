@@ -1,5 +1,7 @@
 JOBS = {"farmer": "food", "woodcutter": "wood", "merchant": "coins"}
 
+RESOURCES = ["food", "wood", "coins"]
+
 ARCHETYPES = {"cooperative", "competitive"}
 
 PERSONAS = {
