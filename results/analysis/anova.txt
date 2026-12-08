@@ -1,1 +1,0 @@
-Need at least 2 seeds in every condition to run an ANOVA.

@@ -9,7 +9,7 @@ seed = 0
 
 for ratio in [0, 0.5, 1]:
     for memory_on in [False, True]:
-        simulate = Simulation(model=model, n_agents=15, cooperation_ratio=ratio, seed=seed, n_rounds=20, memory_on=memory_on)
+        simulate = Simulation(model=model, n_agents=20, cooperation_ratio=ratio, seed=seed, n_rounds=30, memory_on=memory_on)
         simulate.run()
 
         seed += 1

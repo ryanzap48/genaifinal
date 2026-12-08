@@ -1,3 +1,4 @@
+import random
 from config import WORK_YIELD, UPKEEP_FOOD, HUNGER_PENALTY, STEAL_MAX, STEAL_SUCCESS, STEAL_FINE, MAX_TRANSFER, MEMORY_K
 
 # reformat resource bundles
@@ -14,6 +15,7 @@ def build_prompt(agent, others, round_num, offers, memory_on):
     inventory = agent.inventory
     
     parts = []
+
     for other in others:
         parts.append(f"{other.name} ({other.job})")
     others_txt = ", ".join(parts)

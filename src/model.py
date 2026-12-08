@@ -13,22 +13,26 @@ SYSTEM = ("You are role-playing a villager in a turn-based economic simulation. 
           "Stay in character, make your own decision, and reply with a single JSON object only.")
 
 class ClaudeModel:
-    def __init__(self, model="claude-haiku-5-5", max_tokens=500):
-        self.client = Anthropic(max_retries=5, timeout=60.0)
+    def __init__(self, model="claude-haiku-5-5", max_tokens=4000, effort="medium"):
+        self.client = Anthropic(max_retries=5, timeout=120.0)
         self.name = model
         self.max_tokens = max_tokens
+        self.effort = effort
 
     def ask(self, prompt):
         try:
             message = self.client.messages.create(
                 model=self.name,
-                max_tokens=self.max_tokens,
+                max_tokens=self.max_tokens,  # thinking + reply share this limit
                 system=SYSTEM,
                 messages=[{"role": "user", "content": prompt}],
+                output_config={"effort": self.effort},
             )
         except Exception as e:
             print(f"model error {e}")
             return ""
+        if message.stop_reason == "max_tokens":
+            print(f"  reply cut off at {self.max_tokens} tokens")
         return "".join(block.text for block in message.content if block.type == "text")
     
 class GeminiModel:

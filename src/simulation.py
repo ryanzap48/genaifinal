@@ -28,7 +28,7 @@ def extract_json(text):
     return data
 
 class Simulation:
-    def __init__(self, model, n_agents, cooperation_ratio, seed, n_rounds, memory_on, out_dir="results", max_workers=2):
+    def __init__(self, model, n_agents, cooperation_ratio, seed, n_rounds, memory_on, out_dir="results", max_workers=10):
         self.model = model
         self.agents = make_population(n_agents, cooperation_ratio, seed)
         # "Ada" -> the Agent
@@ -42,6 +42,7 @@ class Simulation:
         self.rng = random.Random(seed + 100)
         self.next_offer_id = 1
         self.max_workers = max_workers
+        self.name_rng = random.Random(seed + 200)
 
         self.run_name = f"coop{cooperation_ratio}_mem{'On' if memory_on else 'Off'}_seed{seed}"
         self.out = os.path.join(out_dir, self.run_name)
@@ -193,6 +194,7 @@ class Simulation:
         
         for i, agent in enumerate(self.agents):
             others = self.agents[:i] + self.agents[i+1:]
+            self.name_rng.shuffle(others)
             offers = []
             for offer in self.current_offers:
                 if offer["recipient"] == agent.name:

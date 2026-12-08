@@ -1,0 +1,8 @@
+{
+  "n_agents": 20,
+  "coop_ratio": 1,
+  "memory_on": false,
+  "seed": 4,
+  "n_rounds": 30,
+  "model": "claude-haiku-5-5"
+}
