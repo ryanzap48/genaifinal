@@ -255,11 +255,7 @@ class Simulation:
                                     f"and lost {lost} resources as a fine.")
                 victim.remember(round_number, f"{thief.name} tried to steal from you but was caught.")
 
-    # run the simulation
-    def run(self):
-        for round_number in range(1, self.n_rounds + 1):
-            self.run_round(round_number)
-        print(f"Done.")
+    def 
     
     def run_round(self, round_number):
         names = self.names
@@ -350,6 +346,11 @@ class Simulation:
                 counts["hungry"] += 1
                 agent.remember(round_number, f"You had no food to eat and lost {lost} other resources.")
 
+    # run the simulation
+    def run(self):
+        for round_number in range(1, self.n_rounds + 1):
+            self.run_round(round_number)
+        print(f"Done.")
 
 
 """
