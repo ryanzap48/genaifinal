@@ -6,7 +6,7 @@ import re
 import os
 import csv
 
-from constants import RESOURCES
+from constants import RESOURCES, ACTIONS
 from config import WORK_YIELD, UPKEEP_FOOD, HUNGER_PENALTY, STEAL_MAX, STEAL_SUCCESS, STEAL_FINE, MAX_TRANSFER
 
 from concurrent.futures import ThreadPoolExecutor
@@ -28,23 +28,26 @@ def extract_json(text):
     return data
 
 class Simulation:
-    def __init__(self, model, n_agents, cooperation_ratio, seed, n_rounds, memory_on, out_dir="results"):
+    def __init__(self, model, n_agents, cooperation_ratio, seed, n_rounds, memory_on, out_dir="results", max_workers=2):
         self.model = model
         self.agents = make_population(n_agents, cooperation_ratio, seed)
-        self.names = [a.name.lower() for a in self.agents]
+        # "Ada" -> the Agent
+        self.by_name = {a.name: a for a in self.agents}             
+        #  # "ada" -> "Ada"
+        self.lookup = {a.name.lower(): a.name for a in self.agents}
         self.seed = seed
         self.n_rounds = n_rounds
         self.memory_on = memory_on
         self.current_offers = []
         self.rng = random.Random(seed + 100)
         self.next_offer_id = 1
-        self.max_workers = 5
+        self.max_workers = max_workers
 
         self.run_name = f"coop{cooperation_ratio}_mem{'On' if memory_on else 'Off'}_seed{seed}"
         self.out = os.path.join(out_dir, self.run_name)
-        os.makedirs(self.out, exit_ok=True)
+        os.makedirs(self.out, exist_ok=True)
 
-        for f in ["actions.csv", "metrics.csv", "offers.csv", "resources.csv"]:
+        for f in ["actions.csv", "metrics.csv", "offers.csv", "resources.csv", "transcript.jsonl"]:
             path = os.path.join(self.out, f)
             if os.path.exists(path):
                 os.remove(path)
@@ -56,7 +59,7 @@ class Simulation:
             json.dump(settings, f, indent=2)
 
     def __repr__(self):
-        return f"Simulation({self.model}, {self.agents}, {self.names}, {self.n_rounds}, {self.memory_on}, {self.current_offers})"
+        return f"Simulation({self.model}, {self.agents}, {self.n_rounds}, {self.memory_on}, {self.current_offers})"
 
     def log(self, filename, row):
         path = os.path.join(self.out, filename)
@@ -73,7 +76,7 @@ class Simulation:
                                        "archetype": agent.archetype, **agent.inventory,
                                        "wealth": agent.wealth()})
 
-    def gini(values):
+    def gini(self, values):
         """0 = everyone equal, close to 1 = one agent has everything"""
         values = sorted(values)
         n, total = len(values), sum(values)
@@ -84,9 +87,9 @@ class Simulation:
 
     # ensure target exists and isn't self
     def validate_target(self, agent, text):
-        name = text.strip().lower()
-        if name in self.names:
-            raise ValueError(f"{name} is not known")
+        name = self.lookup.get(str(text or "").strip().lower())
+        if name is None:
+            raise ValueError(f"unknown target '{text}'")
         if name == agent.name:
             raise ValueError(f"cannot target yourself")
         return name
@@ -111,7 +114,7 @@ class Simulation:
         if not clean:
             raise ValueError(f"'{label}' is empty")
         if sum(clean.values()) > max_total:
-            raise ValueError(f"'{label}' is more than {MAX_TRANSFER} units")
+            raise ValueError(f"'{label}' is more than {max_total} units")
         return clean
 
     def validate_action(self, agent, action):
@@ -124,14 +127,17 @@ class Simulation:
             raise ValueError("missing action")
 
         kind = str(action.get("type", "")).strip().lower()
-        target = self.validate_target(agent, action.get("target"))
+        if kind not in ACTIONS:
+            raise ValueError(f"unknown action '{kind}'")
 
         if kind in ("work", "idle"):
             return {"type": kind}
+
+        target = self.validate_target(agent, action.get("target"))
             
         if kind == "trade":
             give_bundle = self.validate_bundle(action.get("give"), "give")
-            receive_bundle = self.validate_bundle(action.get("receive"), "recieve")
+            receive_bundle = self.validate_bundle(action.get("receive"), "receive")
             
             if not agent.has(give_bundle):
                 raise ValueError("offering resources it doesn't have")
@@ -142,12 +148,10 @@ class Simulation:
             
             if not agent.has(give_bundle):
                 raise ValueError("giving resources it doesn't have")
-            return {"type": "give", "target": target, "resources": give_bundle}
+            return {"type": "give", "target": target, "give": give_bundle}
         elif kind == "steal":
             steal_bundle = self.validate_bundle(action.get("resources"), "resources", max_total=STEAL_MAX)
             return {"type": "steal", "target": target, "resources": steal_bundle}
-        else:
-            raise ValueError(f"unknown action '{kind}'")
 
     def parse(self, agent, reply):
         # set decision to default values, action is set to idle
@@ -207,10 +211,10 @@ class Simulation:
     def handle_last_round_offers(self, round_number, decisions, counts):
         self.rng.shuffle(self.current_offers)
         for offer in self.current_offers:
-            sender, recipient = self.names[offer["sender"]], self.names[offer["recipient"]]
+            sender, recipient = self.by_name[offer["sender"]], self.by_name[offer["recipient"]]
             answer = decisions[recipient.name]["responses"].get(offer["id"])
             if offer["kind"] == "trade":
-                request = f"{build_bundle(offer["give"])} for {build_bundle(offer["recieve"])}"
+                request = f"{build_bundle(offer["give"])} for {build_bundle(offer["receive"])}"
             else:
                 request = f"a gift of {build_bundle(offer["give"])}"
 
@@ -227,19 +231,19 @@ class Simulation:
                     counts["gifts_rejected"] += 1
                 sender.remember(round_number, f"{recipient.name} rejected your offer ({request}).")
                 recipient.remember(round_number, f"You rejected {sender.name}'s offer ({request}).")
-            elif answer == "accept":
-                offer["status"] = "accept"
+            elif sender.has(offer["give"]) and recipient.has(offer["receive"]):
+                offer["status"] = "accepted"
                 if offer["kind"] == "trade":
                     counts["trades_accepted"] += 1
                     
                     # transfer the resources from the trade
-                    sender.transfer(recipient, build_bundle(offer["give"]))
-                    recipient.transfer(sender, build_bundle(offer["receive"]))
+                    sender.transfer(recipient, offer["give"])
+                    recipient.transfer(sender, offer["receive"])
                 else:
                     counts["gifts_accepted"] += 1
 
                     # send the resources as gift
-                    sender.transfer(recipient, build_bundle(offer["give"]))
+                    sender.transfer(recipient, offer["give"])
                 sender.remember(round_number, f"{recipient.name} accepted your offer ({request}).")
                 recipient.remember(round_number, f"You accepted {sender.name}'s offer ({request}).")
             else:
@@ -249,7 +253,7 @@ class Simulation:
 
             self.log("offers.csv", {"round_made": offer["round"], "offer_id": offer["id"], "kind": offer["kind"], 
                                     "sender": offer["sender"], "recipient": offer["recipient"], 
-                                    "give": json.dumps(offer["sender"]), "recieve": json.dumps(offer["recieve"]), 
+                                    "give": json.dumps(offer["give"]), "receive": json.dumps(offer["receive"]), 
                                     "status": offer["status"]})
         
         self.current_offers = []
@@ -271,7 +275,7 @@ class Simulation:
                 else:
                     # handle if invalid action defaulted to idle
                     counts["invalid"] += 1
-                    agent.remember(round_number, f"Your action was invalid ({reply['error']}), so you did nothing.")
+                    agent.remember(round_number, f"Your action was invalid ({reply["error"]}), so you did nothing.")
 
     # handle all agents that stole last round
     def handle_stealing(self, round_number, decisions, counts, outcome):
@@ -294,8 +298,7 @@ class Simulation:
                     if n > 0:
                         taken[resource] = n
 
-                    victim.inventory[act["resources"]] -= taken["resources"]
-                    thief.inventory[act["resources"]] += taken["resources"]
+                victim.transfer(thief, taken)
                 counts["steals_succeeded"] += 1
                 outcome[thief.name] = f"stole {build_bundle(taken)}"
                 thief.remember(round_number, f"You stole {build_bundle(taken)} from {victim.name}.")
@@ -327,11 +330,11 @@ class Simulation:
 
             if act["type"] == "trade":
                 counts["trade_offers"] += 1
-                agent.remember(round_number, f"You offered {act['target']} {build_bundle(act['give'])} "
-                                f"for {build_bundle(act['receive'])}.")
+                agent.remember(round_number, f"You offered {act["target"]} {build_bundle(act["give"])} "
+                                f"for {build_bundle(act["receive"])}.")
             else:
                 counts["gift_offers"] += 1
-                agent.remember(round_number, f"You offered {act['target']} a gift of {build_bundle(act['give'])}.")
+                agent.remember(round_number, f"You offered {act["target"]} a gift of {build_bundle(act["give"])}.")
 
     # handle food consumption (and other resources if they run out)
     def upkeep(self, round_number, counts):
@@ -363,7 +366,7 @@ class Simulation:
     """
     
     def run_round(self, round_number):
-        names = self.names
+        names = list(self.by_name)
 
         counts = {"work": 0, "idle": 0, "invalid": 0, "trade_offers": 0, "gift_offers": 0,
                   "trades_accepted": 0, "trades_rejected": 0, "gifts_accepted": 0,
@@ -457,9 +460,12 @@ class Simulation:
         for agent in self.agents:
             wealths.append(agent.wealth())
         gini = self.gini(wealths)
+        total = cooperative + competitive
 
-        self.log("metrics.csv", {"round": round_number, "gini": round(gini, 2),
-                                "coop_action": cooperative, "comp_action": competitive})
+        self.log("metrics.csv", {"round": round_number, "gini": round(gini, 4),
+                                 "coop_actions": cooperative, "comp_actions": competitive,
+                                 "coop_share": round(cooperative / total, 4) if total else "",
+                                 **counts})
 
         print(f"round {round_number}, gini {gini:.3f}, coop {cooperative}, comp {competitive}")
 
@@ -467,9 +473,17 @@ class Simulation:
 
     # run the simulation
     def run(self):
+        self.log_resources(0)
         for round_number in range(1, self.n_rounds + 1):
             self.run_round(round_number)
-        print(f"Done.")
+        
+        # offers made in the last round never get an answer
+        for offer in self.current_offers:
+            self.log("offers.csv", {"round_made": offer["round"], "offer_id": offer["id"], "kind": offer["kind"],
+                                    "sender": offer["sender"], "recipient": offer["recipient"],
+                                    "give": json.dumps(offer["give"]), "receive": json.dumps(offer["receive"]),
+                                    "status": "unresolved"})
+        print("Done.")
 
 
 

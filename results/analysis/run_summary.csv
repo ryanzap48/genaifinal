@@ -1,0 +1,2 @@
+run,model,seed,coop_ratio,memory,final_gini,mean_gini,coop_actions,comp_actions,coop_share,steals,steals_succeeded,trades_accepted,gift_offers,invalid,hungry
+coop0.5_memOff_seed21,gemini-3.5-flash-lite,21,0.5,off,0.1643,0.1474,6,1,0.8571428571428571,1,1,6,0,0,4

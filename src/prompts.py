@@ -49,9 +49,11 @@ Each round you choose exactly ONE action:
 - idle: do nothing.
 At the end of every round you eat {UPKEEP_FOOD} food. If you have no food, you lose {HUNGER_PENALTY} other resources instead.
 Your wealth is your total food + wood + coins.
-Separately from your action, answer every offer waiting for you.
+Separately from your action, answer every offer waiting for you. 
+You can accept several offers, but a deal only happens if both sides still have the goods when it is settled.
 
 == Round {round_num} ==
+The village continues for an unknown number of rounds.
 Your inventory: food={inventory['food']}, wood={inventory['wood']}, coins={inventory['coins']} (wealth {agent.wealth()})
 Other villagers: {others_txt}
 
@@ -70,5 +72,7 @@ Reply with ONLY a JSON object:
     {{"type": "steal", "target": "<name>", "resources": {{"<resource>": <amount>}}}}
     {{"type": "idle"}}
 }}
-Resources are food, wood and coins. Each bundle may total at most {MAX_TRANSFER} units, and you can only offer what you have.
+Resources are food, wood and coins. Amounts are whole numbers. 
+Trades and gifts may total at most {MAX_TRANSFER} units per bundle, steals at most {STEAL_MAX}. 
+You can only offer what you have.
 """

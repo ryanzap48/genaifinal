@@ -1,9 +1,14 @@
 import random
 
 from agents import Agent
-from constants import JOBS, ARCHETYPES, PERSONAS, GOALS, NAMES
+from constants import JOBS, PERSONAS, GOALS, NAMES
 
 def make_population(n, cooperation_ratio, seed):
+    if n > len(NAMES):
+        raise ValueError(f"n can be at most {len(NAMES)}")
+    if not 0 <= cooperation_ratio <= 1:
+        raise ValueError("cooperation_ratio must be between 0 and 1")
+
     rng = random.Random(seed)
 
     # names, jobs, inventory

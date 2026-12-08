@@ -1,27 +1,52 @@
 from dotenv import load_dotenv
-load_dotenv
+load_dotenv()
 from google import genai
 import json
 import random
 import re
+import time
+import threading
 
 class GeminiModel:
-    def __init__(self, model="gemini-3.5-flash-lite", temperature=0.7):
+    def __init__(self, model="gemini-3.5-flash-lite", temperature=0.7, requests_per_minute=14):
         self.client = genai.Client(http_options={"timeout": 60000})
         self.name = model
         self.temperature = temperature
+        
+        self.min_gap = 60 / requests_per_minute if requests_per_minute else 0
+        self.lock = threading.Lock()
+        self.last_request = 0.0
+
+    def wait_turn(self):
+        with self.lock:
+            wait = self.last_request + self.min_gap - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            self.last_request = time.time()
 
     def ask(self, prompt):
-        try:
-            response = self.client.models.generate_content(
-                model=self.name,
-                contents=prompt,
-                config={"response_mime_type": "application/json",
-                        "temperature": self.temperature},
-            )
-            return response.text or ""
-        except Exception as e:
-            print(f"model error {e}")
+        for attempt in range(5):
+            self.wait_turn()
+            try:
+                response = self.client.models.generate_content(
+                    model=self.name,
+                    contents=prompt,
+                    config={"response_mime_type": "application/json",
+                            "temperature": self.temperature},
+                )
+                return response.text or ""
+            except Exception as e:
+                message = str(e)
+
+                match = re.search(r"retry in ([\d.]+)s", message)
+                if match:
+                    delay = float(match.group(1)) + 1
+                elif "503" in message:
+                    delay = 10 * (attempt + 1)
+                else:
+                    delay = 2 ** attempt
+                print(f"  model error ({message[:60]}...) waiting {delay:.0f}s, attempt {attempt + 1} of 5")
+                time.sleep(delay)
         return ""
     
 class FakeModel:
@@ -45,7 +70,7 @@ class FakeModel:
         elif r < 0.80:
             action = {"type": "give", "target": target, "resources": {"food": 1}}
         elif r < 0.92:
-            action = {"type": "steal", "target": target, "resource": "coins", "amount": 2}
+            action = {"type": "steal", "target": target, "resources": {"coins": 2}}
         elif r < 0.96:
             action = {"type": "idle"}
         else:

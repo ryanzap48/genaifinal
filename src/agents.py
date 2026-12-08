@@ -53,6 +53,8 @@ class Agent:
         self.memory.append((round_num, text))
 
     def recall(self, k):
+        if k <= 0:
+            return "(You have no memories yet.)"
         recent = self.memory[-k:]
         if not recent:
             return "(You have no memories yet.)"

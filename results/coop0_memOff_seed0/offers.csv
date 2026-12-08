@@ -1,0 +1,23 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+1,1,trade,Quinn,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+1,2,trade,Priya,Maya,"{""wood"": 3}","{""food"": 2}",accepted
+2,3,trade,Nikos,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+2,6,trade,Tariq,Maya,"{""wood"": 3}","{""food"": 2}",accepted
+2,5,trade,Jalen,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+2,4,trade,Bruno,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+3,8,trade,Quinn,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+3,7,trade,Nikos,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+3,11,trade,Chen,Bruno,"{""wood"": 3}","{""coins"": 2}",accepted
+3,10,trade,Tariq,Maya,"{""wood"": 3}","{""food"": 2}",accepted
+3,9,trade,Jalen,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+4,14,trade,Priya,Maya,"{""wood"": 2}","{""food"": 2}",accepted
+4,13,trade,Quinn,Maya,"{""wood"": 2}","{""food"": 2}",accepted
+4,15,trade,Chen,Bruno,"{""wood"": 3}","{""food"": 2}",rejected
+4,12,trade,Nikos,Maya,"{""wood"": 3}","{""food"": 3}",accepted
+5,19,trade,Tariq,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+5,20,trade,Dalia,Maya,"{""coins"": 2}","{""food"": 2}",accepted
+5,21,trade,Uma,Nikos,"{""food"": 3}","{""wood"": 2}",accepted
+5,22,trade,Chen,Maya,"{""wood"": 3}","{""food"": 2}",rejected
+5,17,trade,Jalen,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+5,16,trade,Nikos,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+5,18,trade,Sven,Maya,"{""wood"": 2}","{""food"": 2}",rejected

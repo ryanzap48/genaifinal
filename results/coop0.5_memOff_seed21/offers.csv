@@ -1,0 +1,8 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+2,2,trade,Jalen,Freya,"{""wood"": 2}","{""food"": 2}",accepted
+2,1,trade,Uma,Wen,"{""wood"": 3}","{""coins"": 2}",accepted
+3,3,trade,Jalen,Freya,"{""wood"": 3}","{""food"": 3}",accepted
+4,4,trade,Nikos,Freya,"{""wood"": 3}","{""food"": 2}",accepted
+4,5,trade,Jalen,Freya,"{""wood"": 2}","{""food"": 2}",accepted
+5,6,trade,Nikos,Freya,"{""wood"": 3}","{""food"": 2}",accepted
+6,7,trade,Wen,Freya,"{""wood"": 3}","{""food"": 2}",unresolved

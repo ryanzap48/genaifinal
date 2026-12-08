@@ -1,0 +1,8 @@
+{
+  "n_agents": 14,
+  "coop_ratio": 0,
+  "memory_on": false,
+  "seed": 0,
+  "n_rounds": 30,
+  "model": "gemini-3.5-flash-lite"
+}
