@@ -6,7 +6,31 @@ import random
 import re
 import time
 import threading
+from anthropic import Anthropic
 
+
+SYSTEM = ("You are role-playing a villager in a turn-based economic simulation. "
+          "Stay in character, make your own decision, and reply with a single JSON object only.")
+
+class ClaudeModel:
+    def __init__(self, model="claude-haiku-5-5", max_tokens=500):
+        self.client = Anthropic(max_retries=5, timeout=60.0)
+        self.name = model
+        self.max_tokens = max_tokens
+
+    def ask(self, prompt):
+        try:
+            message = self.client.messages.create(
+                model=self.name,
+                max_tokens=self.max_tokens,
+                system=SYSTEM,
+                messages=[{"role": "user", "content": prompt}],
+            )
+        except Exception as e:
+            print(f"model error {e}")
+            return ""
+        return "".join(block.text for block in message.content if block.type == "text")
+    
 class GeminiModel:
     def __init__(self, model="gemini-3.5-flash-lite", temperature=0.7, requests_per_minute=14):
         self.client = genai.Client(http_options={"timeout": 60000})
@@ -48,7 +72,7 @@ class GeminiModel:
                 print(f"  model error ({message[:60]}...) waiting {delay:.0f}s, attempt {attempt + 1} of 5")
                 time.sleep(delay)
         return ""
-    
+
 class FakeModel:
     """random replies for testing"""
 

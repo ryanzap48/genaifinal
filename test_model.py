@@ -1,15 +1,11 @@
-import time
 from dotenv import load_dotenv
 load_dotenv()
+from anthropic import Anthropic
 
-from google import genai
-
-client = genai.Client()
-
-for m in client.models.list():
-    if "flash" in m.name:
-        print(m.name)
-
-MODEL = "gemini-3.5-flash-lite"
-response = client.models.generate_content(model=MODEL, contents="Say hello in five words.")
-print(response.text)
+client = Anthropic()
+message = client.messages.create(
+    model="claude-haiku-5-5",
+    max_tokens=100,
+    messages=[{"role": "user", "content": "Say hello in five words."}],
+)
+print(message.content[0].text)

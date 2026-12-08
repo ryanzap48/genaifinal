@@ -1,0 +1,3 @@
+coop_ratio,memory,archetype,mean,std,count
+0.5,off,competitive,20.33,5.03,3
+0.5,off,cooperative,27.0,10.58,3
