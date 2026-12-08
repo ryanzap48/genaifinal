@@ -143,7 +143,7 @@ class Simulation:
             decision["valid"], decision["error"] = False, str(e)
         return decision
 
-
+    # create all of the prompts
     def build_prompts(self, round_number):
         prompts = []
         
@@ -164,7 +164,7 @@ class Simulation:
         return prompts
 
     # handle all of the offers (gifts and trades) from last round
-    def handle_offers(self, round_number, replies, counts):
+    def handle_last_round_offers(self, round_number, replies, counts):
         self.rng.shuffle(self.current_offers)
         for offer in self.current_offers:
             sender, recipient = self.names[offer["sender"]], self.names[offer["recipient"]]
@@ -255,7 +255,42 @@ class Simulation:
                                     f"and lost {lost} resources as a fine.")
                 victim.remember(round_number, f"{thief.name} tried to steal from you but was caught.")
 
-    def 
+    # build new offers and add them to agents memory
+    def handle_new_offers(self, round_number, replies, counts, outcome):
+        for agent in self.agents:
+            act = replies[agent.name]["action"]
+            if act["type"] not in ("trade", "give"):
+                continue
+            if not agent.has(act["give"]):  # lost the goods this round (e.g. robbed)
+                outcome[agent.name] = "offer cancelled (no longer had the goods)"
+                continue
+
+            # building offer
+            offer = {"id": self.next_offer_id, "kind": act["type"], "sender": agent.name,
+                        "recipient": act["target"], "give": act["give"],
+                        "receive": act.get("receive", {}), "round": round_number}
+
+            self.next_offer_id += 1
+            self.current_offers.append(offer)
+
+            if act["type"] == "trade":
+                counts["trade_offers"] += 1
+                agent.remember(round_number, f"You offered {act['target']} {build_bundle(act['give'])} "
+                                f"for {build_bundle(act['receive'])}.")
+            else:
+                counts["gift_offers"] += 1
+                agent.remember(round_number, f"You offered {act['target']} a gift of {build_bundle(act['give'])}.")
+
+    # handle food consumption (and other resources if they run out)
+    def upkeep(self, round_number, counts):
+        for agent in self.agents:
+            if agent.inventory["food"] >= UPKEEP_FOOD:
+                agent.inventory["food"] -= UPKEEP_FOOD
+            else:
+                agent.inventory["food"] = 0
+                lost = agent.lose(HUNGER_PENALTY, exclude=("food",))
+                counts["hungry"] += 1
+                agent.remember(round_number, f"You had no food to eat and lost {lost} other resources.")
     
     def run_round(self, round_number):
         names = self.names
@@ -271,11 +306,9 @@ class Simulation:
         
         prompts = self.build_prompts(round_number)
 
-
         # send to model using pooling, and get replies
         with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
             replies = list(pool.map(self.model.ask, prompts))
-
 
         # validate actions
 
@@ -297,8 +330,7 @@ class Simulation:
             },
         """
 
-        # resolve last round offers
-        self.handle_offers(round_number, replies, counts)
+        self.handle_last_round_offers(round_number, replies, counts)
 
 
         # agents who worked
@@ -310,41 +342,11 @@ class Simulation:
 
 
         # for new offers
-
-        for agent in self.agents:
-            act = replies[agent.name]["action"]
-            if act["type"] not in ("trade", "give"):
-                continue
-            if not agent.has(act["give"]):  # lost the goods this round (e.g. robbed)
-                outcome[agent.name] = "offer cancelled (no longer had the goods)"
-                continue
-
-            # building offer
-            offer = {"id": self.next_offer_id, "kind": act["type"], "sender": agent.name,
-                     "recipient": act["target"], "give": act["give"],
-                     "receive": act.get("receive", {}), "round": round_number}
-
-            self.next_offer_id += 1
-            self.current_offers.append(offer)
-
-            if act["type"] == "trade":
-                counts["trade_offers"] += 1
-                agent.remember(round_number, f"You offered {act['target']} {build_bundle(act['give'])} "
-                              f"for {build_bundle(act['receive'])}.")
-            else:
-                counts["gift_offers"] += 1
-                agent.remember(round_number, f"You offered {act['target']} a gift of {build_bundle(act['give'])}.")
+        self.handle_new_offers(round_number, replies, counts, outcome)
 
 
         # upkeep cost
-        for agent in self.agents:
-            if agent.inventory["food"] >= UPKEEP_FOOD:
-                agent.inventory["food"] -= UPKEEP_FOOD
-            else:
-                agent.inventory["food"] = 0
-                lost = agent.lose(HUNGER_PENALTY, exclude=("food",))
-                counts["hungry"] += 1
-                agent.remember(round_number, f"You had no food to eat and lost {lost} other resources.")
+        self.upkeep(round_number, counts)
 
     # run the simulation
     def run(self):
