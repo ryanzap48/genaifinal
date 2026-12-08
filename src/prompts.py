@@ -18,18 +18,18 @@ def build_prompt(agent, others, round_num, offers, memory_on):
         parts.append(f"{other.name} ({other.job})")
     others_txt = ", ".join(parts)
 
-    potential_offers = []
-    for offer in potential_offers:
+    offers_lines = []
+    for offer in offers:
         # trading
         if offer["kind"] == "trade":
-            potential_offers.append(f"[offer_id {offer['id']}] {offer['from']} offers you {build_bundle(offer['you_get'])} "
+            offers_lines.append(f"[offer_id {offer['id']}] {offer['from']} offers you {build_bundle(offer['you_get'])} "
                                     f"in exchange for {build_bundle(offer['you_give'])}.")
         # gifting
         else:
-            potential_offers.append(f"[offer_id {offer['id']}] {offer['from']} offers you a gift of "
+            offers_lines.append(f"[offer_id {offer['id']}] {offer['from']} offers you a gift of "
                                f"{build_bundle(offer['you_get'])}, asking nothing in return.")
     
-    offers_txt = "\n".join(potential_offers) or "(none)"
+    offers_txt = "\n".join(offers_lines) or "(none)"
 
     # memories only appear in the memory-on condition
     memory_txt = ""
@@ -52,7 +52,7 @@ Your wealth is your total food + wood + coins.
 Separately from your action, answer every offer waiting for you.
 
 == Round {round_num} ==
-Your inventory: food={inv['food']}, wood={inv['wood']}, coins={inv['coins']} (wealth {agent.wealth()})
+Your inventory: food={inventory['food']}, wood={inventory['wood']}, coins={inventory['coins']} (wealth {agent.wealth()})
 Other villagers: {others_txt}
 
 == Offers waiting for your answer ==
