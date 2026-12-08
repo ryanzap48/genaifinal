@@ -1,31 +1,29 @@
 from prompts import build_prompt, build_bundle
 from environment import make_population
 import random
-from config import WORK_YIELD, UPKEEP_FOOD, HUNGER_PENALTY, STEAL_MAX, STEAL_SUCCESS, STEAL_FINE, MAX_TRANSFER, MEMORY_K, RESOURCES
+import json
+import re
 
-def has(agent, bundle):
-        for resource, amount in bundle.items():
-            if agent.inventory[resource] < amount:
-                return False
-        return True
+from constants import JOBS, RESOURCES, ARCHETYPES, PERSONAS, GOALS, NAMES, ACTIONS
+from config import WORK_YIELD, UPKEEP_FOOD, HUNGER_PENALTY, STEAL_MAX, STEAL_SUCCESS, STEAL_FINE, MAX_TRANSFER, MEMORY_K
 
-def lose(agent, amount, exclude=()):
-    lost = 0
-    for _ in range(amount):
-        options = []
-        for resource in RESOURCES:
-            if resource not in exclude and agent.inventory[resource] > 0:
-                options.append(r)
-        if not options:
-            break
-        biggest = None
-        for resource in options:
-            if biggest is None or agent.inventory[resource] > agent.inventory[biggest]:
-                biggest = resource
-        
-        agent.inventory[biggest] -= 1
-        lost += 1
-    return lost
+from concurrent.futures import ThreadPoolExecutor
+
+def extract_json(text):
+    """pulls json object out of model's reply"""
+    if not text or not text.strip():
+        raise ValueError("empty reply")
+    text = text.replace("```json", "").replace("```", "").strip()
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}", text, re.S)
+        if not match:
+            raise ValueError("no JSON found")
+        data = json.loads(match.group(0))
+    if not isinstance(data, dict):
+        raise ValueError("reply is not a JSON object")
+    return data
 
 class Simulation:
     def __init__(self, model, n_agents, cooperation_ratio, seed, n_rounds, memory_on):
@@ -38,32 +36,118 @@ class Simulation:
         self.current_offers = []
         self.rng = random.Random(seed + 100)
         self.next_offer_id = 1
+        self.max_workers = 5
 
     def __repr__(self):
         return f"Simulation({self.model}, {self.agents}, {self.names}, {self.n_rounds}, {self.memory_on}, {self.current_offers})"
 
-    # run the simulation
-    def run(self):
-        for round_number in range(1, self.n_rounds + 1):
-            self.run_round(round_number)
-        print(f"Done.")
 
-    def run_round(self, round_number):
-        names = self.names
+    # ensure target exists and isn't self
+    def validate_target(self, agent, text):
+        name = text.strip().lower()
+        if name in self.names:
+            raise ValueError(f"{name} is not known")
+        if name == agent.name:
+            raise ValueError(f"cannot target yourself")
+        return name
 
-        counts = {"work": 0, "idle": 0, "invalid": 0, "trade_offers": 0, "gift_offers": 0,
-                  "trades_accepted": 0, "trades_rejected": 0, "gifts_accepted": 0,
-                  "gifts_rejected": 0, "offers_expired": 0, "steals": 0,
-                  "steals_succeeded": 0, "hungry": 0}
+    # throws error if not valid, returns bundle
+    def validate_bundle(self, bundle, label, max_total=MAX_TRANSFER):
+        if not isinstance(bundle, dict) or not bundle:
+            raise ValueError(f"'{label}' must be a non-empty object")
+        clean = {}
+        for resource, amount in bundle.items():
+            resource = str(resource).strip().lower()
+            if resource not in RESOURCES:
+                raise ValueError(f"unknown resource '{resource}'")
+            try:
+                amount = int(amount)
+            except(TypeError, ValueError):
+                raise ValueError(f"amount for {resource} is not a number")
+            if amount < 0:
+                raise ValueError("negative number")
+            if amount > 0:
+                clean[resource] = clean.get(resource, 0) + amount
+        if not clean:
+            raise ValueError(f"'{label}' is empty")
+        if sum(clean.values()) > max_total:
+            raise ValueError(f"'{label}' is more than {MAX_TRANSFER} units")
+        return clean
 
-        outcome = {}
-        for name in names:
-            outcome[name] = ""
-        
-        # asking every agent
+    def validate_action(self, agent, action):
+        # action = {"type": "trade", "target": "<name>", "give": {{"<resource>": <amount>}}, "receive": {{"<resource>": <amount>}}}
+        # action_give = {"type": "give", "target": "<name>", "resources": {{"<resource>": <amount>}}}
+        # action_steal = {"type": "steal", "target": "<name>", "resource": "<resource>", "amount": <1-{STEAL_MAX}>}
+        if isinstance(action, str):
+            action = {"type": action}
+        if not isinstance(action, dict):
+            raise ValueError("missing action")
+
+        kind = str(action.get("type", "")).strip().lower()
+        target = self.validate_target(agent, action.get("target"))
+
+        if kind in ("work", "idle"):
+            return {"type": kind}
+            
+        if kind == "trade":
+            give_bundle = self.validate_bundle(action.get("give"), "give")
+            receive_bundle = self.validate_bundle(action.get("receive"), "recieve")
+            
+            if not agent.has(give_bundle):
+                raise ValueError("offering resources it doesn't have")
+            return {"type": "trade", "target": target, "give": give_bundle, "receive": receive_bundle}
+
+        elif kind == "give":
+            give_bundle = self.validate_bundle(action.get("resources"), "resources")
+            
+            if not agent.has(give_bundle):
+                raise ValueError("giving resources it doesn't have")
+            return {"type": "give", "target": target, "resources": give_bundle}
+        elif kind == "steal":
+            steal_bundle = self.validate_bundle(action.get("resources"), "resources", max_total=STEAL_MAX)
+            return {"type": "steal", "target": target, "resources": steal_bundle}
+        else:
+            raise ValueError(f"unknown action '{kind}'")
+
+    def parse(self, agent, reply):
+        # set decision to default values, action is set to idle
+        decision = {"action": {"type": "idle"}, "responses": {}, "thoughts": "",
+                    "valid": True, "error": ""}
+        try:
+            data = extract_json(reply)
+        except ValueError as e:
+            decision["valid"], decision["error"] = False, f"bad JSON: {e}"
+            return decision
+
+        decision["thoughts"] = str(data.get("thoughts", ""))
+
+        # get all offers for that one agent
+        my_offer_ids = set()
+        for offer in self.current_offers:
+            if offer["recipient"] == agent.name:
+                my_offer_ids.add(offer["id"])
+
+        # answer all of that agents offers
+        for item in data.get("responses") or []:
+            try:
+                offer_id = int(item.get("offer_id"))
+                answer = str(item.get("decision", "")).strip().lower()
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if offer_id in my_offer_ids and answer in ("accept", "reject"):
+                decision["responses"][offer_id] = answer
+
+        try:
+            decision["action"] = self.validate_action(agent, data.get("action"))
+        except ValueError as e:
+            decision["valid"], decision["error"] = False, str(e)
+        return decision
+
+
+    def build_prompts(self, round_number):
         prompts = []
-
-        for i, agent in enumerate(self.agent):
+        
+        for i, agent in enumerate(self.agents):
             others = self.agents[:i] + self.agents[i+1:]
             offers = []
             for offer in self.current_offers:
@@ -77,34 +161,10 @@ class Simulation:
                     })
             prompts.append(build_prompt(agent, others, round_number, offers, self.memory_on))
 
-        # sending to model here (use pooling)
+        return prompts
 
-        replies = {}
-        # then recieve replies
-
-
-        # validate actions
-
-        """
-        replies = {
-            "Ada": {
-                "action": {"type": "trade", "target": "Bruno", "give": {"food": 2}, "receive": {"wood": 2}},
-                "responses": {4: "accept", 9: "reject"},     # answers to offers
-                "thoughts": "I have extra food and need wood.",
-                "valid": True,
-                "error": "",
-            },
-            "Omar": {
-                "action": {"type": "idle"},                  # his reply was broken, so he idles
-                "responses": {},
-                "thoughts": "",
-                "valid": False,
-                "error": "unknown resource 'gold'",
-            },
-        """
-
-
-        # resolving last round offers
+    # handle all of the offers (gifts and trades) from last round
+    def handle_offers(self, round_number, replies, counts):
         self.rng.shuffle(self.current_offers)
         for offer in self.current_offers:
             sender, recipient = self.names[offer["sender"]], self.names[offer["recipient"]]
@@ -142,8 +202,8 @@ class Simulation:
 
         self.current_offers = []
 
-
-        # agents who worked
+    # handle all agents that worked, idled, or 
+    def handle_simple_actions(self, round_number, replies, counts, outcome):
         for agent in self.agents:
             reply = replies[agent.name]
             if reply["action"]["type"] == "work":
@@ -157,37 +217,100 @@ class Simulation:
                 if reply["valid"]:
                     counts["idle"] += 1
                 else:
+                    # handle if invalid action defaulted to idle
                     counts["invalid"] += 1
                     agent.remember(round_number, f"Your action was invalid ({reply['error']}), so you did nothing.")
 
-
-        # stealing (rand order incase multiple people steal and no resources avaliable for other thief)
-        
+    # handle all agents that stole last round
+    def handle_stealing(self, round_number, replies, counts, outcome):
         thieves = []
         for agent in self.agents:
             if replies[agent.name]["action"]["type"] == "steal":
                 thieves.append(agent)
 
+        # rand order incase multiple people steal and no resources avaliable for other thief
         self.rng.shuffle(thieves)
         for thief in thieves:
             act = replies[thief.name]["action"]
             victim = self.by_name[act["target"]]
             counts["steals"] += 1
 
-            if self.rng.random() < STEAL_SUCCESS:
-                taken = min(act["amount"], victim.inventory[act["resource"]])
-                victim.inventory[act["resource"]] -= taken
-                thief.inventory[act["resource"]] += taken
+            if self.rng.random() <= STEAL_SUCCESS:
+                taken = {}
+                for resource, amount in act["resources"].items():
+                    n = min(amount, victim.inventory[resource])
+                    if n > 0:
+                        taken[resource] = n
+
+                    victim.inventory[act["resources"]] -= taken["resources"]
+                    thief.inventory[act["resources"]] += taken["resources"]
                 counts["steals_succeeded"] += 1
-                outcome[thief.name] = f"stole {taken} {act['resource']}"
-                thief.remember(round_number, f"You stole {taken} {act['resource']} from {victim.name}.")
-                victim.remember(round_number, f"{thief.name} stole {taken} {act['resource']} from you!")
+                outcome[thief.name] = f"stole {build_bundle(taken)}"
+                thief.remember(round_number, f"You stole {build_bundle(taken)} from {victim.name}.")
+                victim.remember(round_number, f"{thief.name} stole {build_bundle(taken)} from you!")
             else:
-                lost = lose(thief, STEAL_FINE)
+                lost = thief.lose(STEAL_FINE)
                 outcome[thief.name] = f"caught, fined {lost}"
                 thief.remember(round_number, f"You were caught trying to steal from {victim.name} "
-                                  f"and lost {lost} resources as a fine.")
+                                    f"and lost {lost} resources as a fine.")
                 victim.remember(round_number, f"{thief.name} tried to steal from you but was caught.")
+
+    # run the simulation
+    def run(self):
+        for round_number in range(1, self.n_rounds + 1):
+            self.run_round(round_number)
+        print(f"Done.")
+    
+    def run_round(self, round_number):
+        names = self.names
+
+        counts = {"work": 0, "idle": 0, "invalid": 0, "trade_offers": 0, "gift_offers": 0,
+                  "trades_accepted": 0, "trades_rejected": 0, "gifts_accepted": 0,
+                  "gifts_rejected": 0, "offers_expired": 0, "steals": 0,
+                  "steals_succeeded": 0, "hungry": 0}
+
+        outcome = {}
+        for name in names:
+            outcome[name] = ""
+        
+        prompts = self.build_prompts(round_number)
+
+
+        # send to model using pooling, and get replies
+        with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
+            replies = list(pool.map(self.model.ask, prompts))
+
+
+        # validate actions
+
+        """
+        replies = {
+            "Ada": {
+                "action": {"type": "trade", "target": "Bruno", "give": {"food": 2}, "receive": {"wood": 2}},
+                "responses": {4: "accept", 9: "reject"},     # answers to offers
+                "thoughts": "I have extra food and need wood.",
+                "valid": True,
+                "error": "",
+            },
+            "Omar": {
+                "action": {"type": "idle"},                  # his reply was broken, so he idles
+                "responses": {},
+                "thoughts": "",
+                "valid": False,
+                "error": "unknown resource 'gold'",
+            },
+        """
+
+        # resolve last round offers
+        self.handle_offers(round_number, replies, counts)
+
+
+        # agents who worked
+        self.handle_simple_actions(round_number, replies, counts, outcome)
+
+
+        # stealing (rand order incase multiple people steal and no resources avaliable for other thief)
+        self.handle_stealing(round_number, replies, counts, outcome)
 
 
         # for new offers
@@ -196,7 +319,7 @@ class Simulation:
             act = replies[agent.name]["action"]
             if act["type"] not in ("trade", "give"):
                 continue
-            if not has(agent, act["give"]):  # lost the goods this round (e.g. robbed)
+            if not agent.has(act["give"]):  # lost the goods this round (e.g. robbed)
                 outcome[agent.name] = "offer cancelled (no longer had the goods)"
                 continue
 
@@ -223,22 +346,11 @@ class Simulation:
                 agent.inventory["food"] -= UPKEEP_FOOD
             else:
                 agent.inventory["food"] = 0
-                lost = lose(agent, HUNGER_PENALTY, exclude=("food",))
+                lost = agent.lose(HUNGER_PENALTY, exclude=("food",))
                 counts["hungry"] += 1
                 agent.remember(round_number, f"You had no food to eat and lost {lost} other resources.")
 
-    
-    # ensure target exists and isn't self
-    def validate_target(self, agent, text):
-        name = text.strip().lower()
-        if name in self.names:
-            raise ValueError(f"{name} is not known")
-        if name == agent.name:
-            raise ValueError(f"cannot target yourself")
-        return name
 
-    def update_state(self):
-        raise NotImplementedError
 
 """
 {
@@ -251,7 +363,3 @@ class Simulation:
     "round": 3,                 # round it was made
 }
 """
-
-
-
-

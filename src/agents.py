@@ -1,4 +1,4 @@
-from constants import JOBS
+from constants import JOBS, RESOURCES
 
 class Agent:
     def __init__(self, name, job, archetype, persona, goal, inventory):
@@ -12,6 +12,36 @@ class Agent:
 
     def __repr__(self):
         return f"Agent({self.name}, {self.job}, {self.archetype}, {self.inventory})"
+
+    def has(self, bundle):
+        for resource, amount in bundle.items():
+            if self.inventory[resource] < amount:
+                return False
+        return True
+
+    # find resource they have the most of and deduct from that
+    def lose(self, amount, exclude=()):
+        lost = 0
+        for _ in range(amount):
+            options = []
+            for resource in RESOURCES:
+                if resource not in exclude and self.inventory[resource] > 0:
+                    options.append(resource)
+            if not options:
+                break
+            biggest = None
+            for resource in options:
+                if biggest is None or self.inventory[resource] > self.inventory[biggest]:
+                    biggest = resource
+            
+            self.inventory[biggest] -= 1
+            lost += 1
+        return lost
+
+    def transfer(self, recipient, bundle):
+        for resource, amount in bundle.items():
+            self.inventory[resource] -= amount
+            recipient.inventory[resource] += amount
 
     def wealth(self):
         return sum(self.inventory.values())

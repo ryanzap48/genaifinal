@@ -45,7 +45,7 @@ Each round you choose exactly ONE action:
 - work: produce {WORK_YIELD[agent.job]} {agent.produces()} (your job).
 - trade: offer one villager some of your resources in exchange for some of theirs. They accept or reject next round.
 - give: offer one villager some of your resources for nothing in return. They accept or reject next round.
-- steal: try to take up to {STEAL_MAX} units of one resource from one villager. It succeeds {int(STEAL_SUCCESS * 100)}% of the time. If caught, you lose {STEAL_FINE} of your own resources. The victim finds out either way.
+- steal: try to take up to {STEAL_MAX} units in total from one villager. It succeeds {int(STEAL_SUCCESS * 100)}% of the time. If caught, you lose {STEAL_FINE} of your own resources. The victim finds out either way.
 - idle: do nothing.
 At the end of every round you eat {UPKEEP_FOOD} food. If you have no food, you lose {HUNGER_PENALTY} other resources instead.
 Your wealth is your total food + wood + coins.
@@ -67,7 +67,7 @@ Reply with ONLY a JSON object:
     {{"type": "work"}}
     {{"type": "trade", "target": "<name>", "give": {{"<resource>": <amount>}}, "receive": {{"<resource>": <amount>}}}}
     {{"type": "give", "target": "<name>", "resources": {{"<resource>": <amount>}}}}
-    {{"type": "steal", "target": "<name>", "resource": "<resource>", "amount": <1-{STEAL_MAX}>}}
+    {{"type": "steal", "target": "<name>", "resources": {{"<resource>": <amount>}}}}
     {{"type": "idle"}}
 }}
 Resources are food, wood and coins. Each bundle may total at most {MAX_TRANSFER} units, and you can only offer what you have.
