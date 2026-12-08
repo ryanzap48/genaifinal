@@ -1,2 +1,0 @@
-coop_ratio,memory,n_seeds,final_gini_mean,final_gini_sd,coop_share_mean,coop_share_sd,steals_mean,trades_accepted_mean,gift_offers_mean,invalid_mean,hungry_mean
-0.5,off,1,0.164,,0.857,,1.0,6.0,0.0,0.0,4.0
