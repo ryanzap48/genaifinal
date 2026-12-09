@@ -1,0 +1,31 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+2,2,trade,Viktor,Quinn,"{""wood"": 3}","{""food"": 3}",accepted
+2,1,trade,Maya,Ivan,"{""wood"": 2}","{""food"": 2}",rejected
+3,4,trade,Dalia,Hana,"{""wood"": 4}","{""food"": 4}",rejected
+3,9,trade,Viktor,Emeka,"{""wood"": 3}","{""food"": 3}",rejected
+3,8,trade,Kira,Omar,"{""wood"": 3}","{""food"": 3}",rejected
+3,3,trade,Sven,Ivan,"{""wood"": 3}","{""food"": 3}",rejected
+3,6,trade,Tariq,Ivan,"{""wood"": 3}","{""food"": 2}",accepted
+3,5,trade,Wen,Quinn,"{""wood"": 3}","{""food"": 3}",rejected
+3,7,trade,Bruno,Ivan,"{""wood"": 4}","{""food"": 3}",accepted
+4,15,trade,Viktor,Omar,"{""wood"": 3}","{""food"": 4}",rejected
+4,14,trade,Freya,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+4,11,trade,Ada,Ivan,"{""wood"": 3}","{""food"": 3}",rejected
+4,10,trade,Priya,Emeka,"{""wood"": 3}","{""food"": 3}",rejected
+4,13,trade,Kira,Hana,"{""wood"": 3}","{""food"": 3}",rejected
+4,12,trade,Gus,Nikos,"{""coins"": 3}","{""food"": 3}",rejected
+5,16,trade,Bruno,Hana,"{""coins"": 4}","{""food"": 2}",accepted
+5,18,trade,Viktor,Hana,"{""wood"": 3}","{""food"": 3}",rejected
+5,17,trade,Freya,Hana,"{""wood"": 3}","{""food"": 3}",accepted
+6,19,trade,Sven,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+6,20,trade,Dalia,Quinn,"{""wood"": 3}","{""food"": 3}",accepted
+6,22,trade,Bruno,Nikos,"{""coins"": 3}","{""food"": 2}",accepted
+6,21,trade,Maya,Omar,"{""coins"": 2, ""wood"": 1}","{""food"": 2}",failed
+6,23,trade,Ada,Quinn,"{""wood"": 4}","{""food"": 3}",accepted
+6,24,trade,Gus,Hana,"{""coins"": 3}","{""food"": 2}",accepted
+7,25,trade,Bruno,Ivan,"{""wood"": 2}","{""food"": 2}",rejected
+7,26,trade,Freya,Quinn,"{""coins"": 3}","{""food"": 3}",rejected
+8,27,trade,Viktor,Ivan,"{""coins"": 3}","{""food"": 3}",rejected
+9,28,trade,Gus,Hana,"{""coins"": 3}","{""food"": 2}",failed
+11,29,trade,Sven,Hana,"{""wood"": 1, ""coins"": 2}","{""food"": 3}",rejected
+27,30,trade,Viktor,Jalen,"{""wood"": 3}","{""food"": 3}",accepted

@@ -1,8 +1,8 @@
 import random
-from config import WORK_YIELD, UPKEEP_FOOD, HUNGER_PENALTY, STEAL_MAX, STEAL_SUCCESS, STEAL_FINE, MAX_TRANSFER, MEMORY_K
+from config import WORK_YIELD, UPKEEP_FOOD, HUNGER_PENALTY, STEAL_MAX, STEAL_SUCCESS, STEAL_FINE, MAX_TRANSFER, MEMORY_K, SHOW_OTHERS_INVENTORY
 
 # reformat resource bundles
-def build_bundle(bundle):
+def format_bundle(bundle):
     parts = []
     for resource, amount in bundle.items():
         parts.append(f"{amount} {resource}")
@@ -17,19 +17,24 @@ def build_prompt(agent, others, round_num, offers, memory_on):
     parts = []
 
     for other in others:
-        parts.append(f"{other.name} ({other.job})")
+        # 
+        if SHOW_OTHERS_INVENTORY:
+            parts.append(f"{other.name} ({other.job}; has {format_bundle(other.inventory)}; "
+                         f"wealth {other.wealth()})")
+        else:
+            parts.append(f"{other.name} ({other.job})")
     others_txt = ", ".join(parts)
 
     offers_lines = []
     for offer in offers:
         # trading
         if offer["kind"] == "trade":
-            offers_lines.append(f"[offer_id {offer['id']}] {offer['from']} offers you {build_bundle(offer['you_get'])} "
-                                    f"in exchange for {build_bundle(offer['you_give'])}.")
+            offers_lines.append(f"[offer_id {offer['id']}] {offer['from']} offers you {format_bundle(offer['you_get'])} "
+                                    f"in exchange for {format_bundle(offer['you_give'])}.")
         # gifting
         else:
             offers_lines.append(f"[offer_id {offer['id']}] {offer['from']} offers you a gift of "
-                               f"{build_bundle(offer['you_get'])}, asking nothing in return.")
+                               f"{format_bundle(offer['you_get'])}, asking nothing in return.")
     
     offers_txt = "\n".join(offers_lines) or "(none)"
 
@@ -38,6 +43,9 @@ def build_prompt(agent, others, round_num, offers, memory_on):
     if memory_on:
         memory_txt = "\n== Your memories ==\n" + agent.recall(MEMORY_K) + "\n"
 
+    visibility_txt = ""
+    if SHOW_OTHERS_INVENTORY:
+        visibility_txt = "Everyone's inventory is public.\n"
     return f"""You are {agent.name}, a {agent.job} in a village of {len(others) + 1} people.
 Personality: {agent.persona}
 Your goal: {agent.goal}
@@ -51,7 +59,7 @@ Each round you choose exactly ONE action:
 - idle: do nothing.
 At the end of every round you eat {UPKEEP_FOOD} food. If you have no food, you lose {HUNGER_PENALTY} other resources instead.
 Your wealth is your total food + wood + coins.
-Separately from your action, answer every offer waiting for you. 
+{visibility_txt}Separately from your action, answer every offer waiting for you. 
 You can accept several offers, but a deal only happens if both sides still have the goods when it is settled.
 
 == Round {round_num} ==

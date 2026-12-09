@@ -1,4 +1,4 @@
-from prompts import build_prompt, build_bundle
+from prompts import build_prompt, format_bundle
 from environment import make_population
 import random
 import json
@@ -217,9 +217,9 @@ class Simulation:
             sender, recipient = self.by_name[offer["sender"]], self.by_name[offer["recipient"]]
             answer = decisions[recipient.name]["responses"].get(offer["id"])
             if offer["kind"] == "trade":
-                request = f"{build_bundle(offer["give"])} for {build_bundle(offer["receive"])}"
+                request = f"{format_bundle(offer["give"])} for {format_bundle(offer["receive"])}"
             else:
-                request = f"a gift of {build_bundle(offer["give"])}"
+                request = f"a gift of {format_bundle(offer["give"])}"
 
             # offer expired
             if answer is None:
@@ -303,9 +303,9 @@ class Simulation:
 
                 victim.transfer(thief, taken)
                 counts["steals_succeeded"] += 1
-                outcome[thief.name] = f"stole {build_bundle(taken)}"
-                thief.remember(round_number, f"You stole {build_bundle(taken)} from {victim.name}.")
-                victim.remember(round_number, f"{thief.name} stole {build_bundle(taken)} from you!")
+                outcome[thief.name] = f"stole {format_bundle(taken)}"
+                thief.remember(round_number, f"You stole {format_bundle(taken)} from {victim.name}.")
+                victim.remember(round_number, f"{thief.name} stole {format_bundle(taken)} from you!")
             else:
                 lost = thief.lose(STEAL_FINE)
                 outcome[thief.name] = f"caught, fined {lost}"
@@ -333,11 +333,11 @@ class Simulation:
 
             if act["type"] == "trade":
                 counts["trade_offers"] += 1
-                agent.remember(round_number, f"You offered {act["target"]} {build_bundle(act["give"])} "
-                                f"for {build_bundle(act["receive"])}.")
+                agent.remember(round_number, f"You offered {act["target"]} {format_bundle(act["give"])} "
+                                f"for {format_bundle(act["receive"])}.")
             else:
                 counts["gift_offers"] += 1
-                agent.remember(round_number, f"You offered {act["target"]} a gift of {build_bundle(act["give"])}.")
+                agent.remember(round_number, f"You offered {act["target"]} a gift of {format_bundle(act["give"])}.")
 
     # handle food consumption (and other resources if they run out)
     def upkeep(self, round_number, counts):
@@ -360,7 +360,7 @@ class Simulation:
             "error": "",
         },
         "Omar": {
-            "action": {"type": "idle"},                  # his reply was broken, so he idles
+            "action": {"type": "idle"},
             "responses": {},
             "thoughts": "",
             "valid": False,
@@ -472,8 +472,6 @@ class Simulation:
 
         print(f"round {round_number}, gini {gini:.3f}, coop {cooperative}, comp {competitive}")
 
-    
-
     # run the simulation
     def run(self):
         self.log_resources(0)
@@ -487,8 +485,6 @@ class Simulation:
                                     "give": json.dumps(offer["give"]), "receive": json.dumps(offer["receive"]),
                                     "status": "unresolved"})
         print("Done.")
-
-
 
 """
 {

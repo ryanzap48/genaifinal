@@ -1,0 +1,237 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+2,1,trade,Priya,Hana,"{""wood"": 2}","{""food"": 2}",accepted
+3,6,trade,Dalia,Chen,"{""wood"": 2}","{""food"": 2}",accepted
+3,8,trade,Bruno,Chen,"{""wood"": 3}","{""food"": 4}",rejected
+3,4,trade,Priya,Emeka,"{""wood"": 2}","{""food"": 2}",accepted
+3,2,give,Rosa,Dalia,"{""food"": 1}",{},accepted
+3,3,trade,Luis,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+3,5,trade,Ada,Chen,"{""wood"": 3}","{""food"": 3}",accepted
+3,7,trade,Yara,Emeka,"{""wood"": 3}","{""food"": 3}",accepted
+4,10,trade,Rosa,Emeka,"{""coins"": 3}","{""food"": 3}",accepted
+4,17,trade,Nikos,Emeka,"{""wood"": 3}","{""food"": 3}",rejected
+4,13,give,Chen,Yara,"{""food"": 2}",{},accepted
+4,12,trade,Priya,Emeka,"{""wood"": 2}","{""food"": 3}",rejected
+4,9,give,Hana,Yara,"{""food"": 2}",{},accepted
+4,14,trade,Ada,Emeka,"{""wood"": 4}","{""food"": 4}",accepted
+4,11,trade,Luis,Emeka,"{""wood"": 3}","{""food"": 3}",rejected
+4,16,trade,Yara,Uma,"{""wood"": 1}","{""food"": 1}",accepted
+4,15,trade,Wen,Emeka,"{""wood"": 3}","{""food"": 3}",rejected
+5,25,trade,Wen,Freya,"{""wood"": 3}","{""food"": 3}",accepted
+5,22,trade,Priya,Freya,"{""wood"": 2}","{""food"": 2}",rejected
+5,24,trade,Ada,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+5,20,trade,Rosa,Jalen,"{""coins"": 4}","{""food"": 3}",accepted
+5,19,trade,Sven,Jalen,"{""wood"": 4}","{""food"": 4}",accepted
+5,23,give,Chen,Bruno,"{""food"": 2}",{},accepted
+5,26,give,Uma,Bruno,"{""food"": 2}",{},accepted
+5,29,trade,Bruno,Emeka,"{""coins"": 3}","{""food"": 3}",accepted
+5,28,trade,Kira,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+5,18,give,Hana,Bruno,"{""food"": 2}",{},accepted
+5,27,trade,Nikos,Jalen,"{""wood"": 2}","{""food"": 2}",rejected
+5,21,give,Luis,Bruno,"{""food"": 2}",{},accepted
+6,31,trade,Priya,Jalen,"{""wood"": 2}","{""food"": 2}",accepted
+6,32,give,Ada,Bruno,"{""food"": 2}",{},accepted
+6,30,trade,Sven,Freya,"{""wood"": 5}","{""food"": 5}",accepted
+6,33,trade,Wen,Jalen,"{""coins"": 3}","{""food"": 3}",accepted
+6,34,trade,Nikos,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+6,35,trade,Kira,Freya,"{""wood"": 4}","{""food"": 4}",rejected
+6,36,trade,Tariq,Freya,"{""coins"": 5}","{""food"": 5}",accepted
+7,37,give,Sven,Kira,"{""food"": 2}",{},accepted
+7,39,trade,Priya,Maya,"{""wood"": 2}","{""food"": 3}",rejected
+7,44,trade,Nikos,Jalen,"{""coins"": 3}","{""food"": 3}",accepted
+7,40,give,Chen,Dalia,"{""food"": 2}",{},accepted
+7,43,trade,Dalia,Freya,"{""coins"": 4}","{""food"": 2}",accepted
+7,41,trade,Wen,Jalen,"{""coins"": 4}","{""food"": 3}",accepted
+7,45,trade,Kira,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+7,42,trade,Ivan,Jalen,"{""wood"": 5}","{""food"": 5}",rejected
+7,38,trade,Luis,Maya,"{""wood"": 3}","{""food"": 3}",accepted
+8,54,trade,Kira,Maya,"{""wood"": 4}","{""food"": 4}",accepted
+8,51,trade,Wen,Maya,"{""coins"": 3}","{""food"": 3}",accepted
+8,46,give,Hana,Kira,"{""food"": 2}",{},accepted
+8,48,trade,Luis,Jalen,"{""wood"": 3}","{""food"": 3}",accepted
+8,52,trade,Ivan,Maya,"{""wood"": 5}","{""food"": 5}",accepted
+8,47,give,Sven,Dalia,"{""food"": 2}",{},accepted
+8,50,trade,Ada,Maya,"{""wood"": 3}","{""food"": 3}",accepted
+8,53,trade,Nikos,Maya,"{""wood"": 3}","{""food"": 2}",accepted
+8,49,trade,Priya,Jalen,"{""wood"": 2}","{""food"": 2}",accepted
+9,61,trade,Yara,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+9,60,trade,Ada,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+9,56,give,Sven,Priya,"{""food"": 2}",{},accepted
+9,55,give,Hana,Ivan,"{""food"": 2}",{},accepted
+9,62,trade,Nikos,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+9,59,give,Chen,Priya,"{""food"": 2}",{},accepted
+9,58,trade,Luis,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+9,57,trade,Rosa,Maya,"{""coins"": 3}","{""food"": 3}",rejected
+10,64,give,Wen,Priya,"{""food"": 2}",{},accepted
+10,66,trade,Tariq,Freya,"{""coins"": 5}","{""food"": 5}",accepted
+10,65,trade,Yara,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+10,63,trade,Rosa,Emeka,"{""coins"": 3}","{""food"": 3}",accepted
+11,72,trade,Nikos,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+11,68,trade,Sven,Emeka,"{""wood"": 3}","{""food"": 3}",accepted
+11,73,trade,Tariq,Freya,"{""coins"": 5}","{""food"": 5}",rejected
+11,71,trade,Yara,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+11,67,give,Hana,Sven,"{""food"": 2}",{},accepted
+11,70,give,Wen,Sven,"{""food"": 2}",{},accepted
+11,69,trade,Rosa,Jalen,"{""coins"": 4}","{""food"": 3}",accepted
+12,79,trade,Dalia,Emeka,"{""coins"": 2}","{""food"": 2}",accepted
+12,75,give,Luis,Sven,"{""food"": 2}",{},accepted
+12,80,trade,Nikos,Priya,"{""wood"": 2}","{""food"": 3}",accepted
+12,77,give,Ada,Sven,"{""food"": 2}",{},accepted
+12,78,give,Wen,Sven,"{""food"": 1}",{},accepted
+12,74,give,Hana,Sven,"{""food"": 2}",{},accepted
+12,76,give,Chen,Sven,"{""food"": 2}",{},accepted
+13,83,trade,Wen,Maya,"{""coins"": 3}","{""food"": 3}",accepted
+13,81,give,Emeka,Nikos,"{""food"": 2}",{},accepted
+13,82,give,Chen,Nikos,"{""food"": 2}",{},accepted
+13,85,trade,Ivan,Uma,"{""wood"": 5}","{""food"": 4}",accepted
+13,84,give,Uma,Nikos,"{""food"": 3}",{},accepted
+14,89,trade,Luis,Maya,"{""wood"": 3}","{""food"": 3}",accepted
+14,90,trade,Priya,Freya,"{""coins"": 4}","{""food"": 2}",accepted
+14,92,trade,Ada,Maya,"{""wood"": 3}","{""food"": 3}",accepted
+14,87,give,Rosa,Wen,"{""food"": 2}",{},accepted
+14,94,give,Uma,Wen,"{""food"": 3}",{},accepted
+14,96,trade,Dalia,Emeka,"{""coins"": 3}","{""food"": 3}",accepted
+14,95,trade,Ivan,Maya,"{""wood"": 4}","{""food"": 4}",accepted
+14,91,give,Chen,Wen,"{""food"": 2}",{},accepted
+14,86,give,Sven,Wen,"{""food"": 3}",{},accepted
+14,93,trade,Wen,Maya,"{""coins"": 3}","{""food"": 2}",accepted
+14,88,give,Emeka,Wen,"{""food"": 3}",{},accepted
+15,102,trade,Dalia,Emeka,"{""coins"": 3}","{""food"": 3}",accepted
+15,101,trade,Ada,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+15,99,trade,Luis,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+15,97,give,Sven,Ada,"{""food"": 3}",{},accepted
+15,103,trade,Tariq,Jalen,"{""coins"": 4}","{""food"": 4}",rejected
+15,104,trade,Bruno,Jalen,"{""wood"": 5}","{""food"": 5}",rejected
+15,98,give,Emeka,Ada,"{""food"": 2}",{},accepted
+15,100,trade,Priya,Freya,"{""coins"": 3}","{""food"": 2}",accepted
+16,108,trade,Priya,Freya,"{""coins"": 4}","{""food"": 2}",accepted
+16,110,trade,Dalia,Emeka,"{""coins"": 3}","{""food"": 3}",accepted
+16,111,trade,Yara,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+16,106,trade,Rosa,Jalen,"{""coins"": 3}","{""food"": 3}",rejected
+16,109,give,Wen,Rosa,"{""food"": 3}",{},accepted
+16,114,trade,Bruno,Freya,"{""wood"": 5}","{""food"": 5}",rejected
+16,107,trade,Luis,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+16,113,trade,Tariq,Jalen,"{""coins"": 5}","{""food"": 5}",rejected
+16,112,trade,Kira,Freya,"{""wood"": 4}","{""food"": 4}",rejected
+16,105,give,Sven,Priya,"{""food"": 2}",{},accepted
+17,125,trade,Bruno,Wen,"{""wood"": 5}","{""food"": 5}",rejected
+17,124,trade,Tariq,Uma,"{""coins"": 2}","{""food"": 2}",accepted
+17,115,give,Hana,Rosa,"{""food"": 2}",{},accepted
+17,122,trade,Yara,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+17,121,give,Uma,Rosa,"{""food"": 3}",{},accepted
+17,117,trade,Luis,Wen,"{""wood"": 3}","{""food"": 3}",accepted
+17,123,trade,Kira,Jalen,"{""wood"": 5}","{""food"": 5}",rejected
+17,116,trade,Sven,Wen,"{""wood"": 3}","{""food"": 3}",rejected
+17,118,give,Chen,Rosa,"{""food"": 2}",{},accepted
+17,119,give,Ada,Rosa,"{""food"": 2}",{},accepted
+17,120,give,Wen,Rosa,"{""food"": 3}",{},accepted
+18,132,trade,Yara,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+18,127,trade,Sven,Jalen,"{""wood"": 3}","{""food"": 3}",accepted
+18,133,trade,Kira,Jalen,"{""wood"": 5}","{""food"": 5}",accepted
+18,128,trade,Luis,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+18,129,give,Priya,Luis,"{""food"": 2}",{},accepted
+18,130,give,Chen,Luis,"{""food"": 2}",{},accepted
+18,134,trade,Bruno,Jalen,"{""wood"": 5}","{""food"": 5}",accepted
+18,126,give,Hana,Luis,"{""food"": 2}",{},accepted
+18,131,give,Uma,Luis,"{""food"": 3}",{},accepted
+19,142,trade,Bruno,Jalen,"{""wood"": 5}","{""food"": 3}",accepted
+19,140,trade,Kira,Maya,"{""wood"": 4}","{""food"": 3}",accepted
+19,137,give,Emeka,Kira,"{""food"": 2}",{},accepted
+19,138,give,Priya,Kira,"{""food"": 2}",{},accepted
+19,139,trade,Ada,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+19,135,trade,Sven,Rosa,"{""wood"": 3}","{""food"": 3}",accepted
+19,141,trade,Tariq,Hana,"{""coins"": 4}","{""food"": 3}",accepted
+19,136,give,Rosa,Kira,"{""food"": 3}",{},accepted
+20,143,trade,Sven,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+20,146,give,Luis,Ada,"{""food"": 2}",{},accepted
+20,144,give,Rosa,Tariq,"{""food"": 2}",{},accepted
+20,147,trade,Priya,Freya,"{""coins"": 4}","{""food"": 2}",accepted
+20,148,trade,Ada,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+20,145,give,Emeka,Tariq,"{""food"": 2}",{},accepted
+20,150,give,Uma,Tariq,"{""food"": 2}",{},accepted
+20,151,trade,Bruno,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+20,149,trade,Wen,Rosa,"{""wood"": 3}","{""food"": 3}",rejected
+21,157,give,Chen,Priya,"{""food"": 2}",{},accepted
+21,159,trade,Wen,Freya,"{""coins"": 4}","{""food"": 3}",accepted
+21,153,trade,Sven,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+21,154,give,Emeka,Priya,"{""food"": 2}",{},accepted
+21,158,trade,Ada,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+21,161,trade,Yara,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+21,155,give,Luis,Priya,"{""food"": 2}",{},accepted
+21,152,give,Hana,Priya,"{""food"": 2}",{},accepted
+21,160,trade,Ivan,Maya,"{""wood"": 5}","{""food"": 5}",rejected
+21,156,trade,Priya,Maya,"{""coins"": 3}","{""food"": 1}",accepted
+22,170,trade,Yara,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+22,163,trade,Rosa,Maya,"{""coins"": 4}","{""food"": 3}",accepted
+22,167,trade,Wen,Luis,"{""wood"": 3}","{""food"": 3}",rejected
+22,162,give,Hana,Priya,"{""food"": 2}",{},accepted
+22,166,trade,Ada,Kira,"{""wood"": 3}","{""food"": 3}",rejected
+22,165,give,Chen,Priya,"{""food"": 2}",{},accepted
+22,168,give,Uma,Priya,"{""food"": 2}",{},accepted
+22,169,trade,Ivan,Maya,"{""wood"": 4}","{""food"": 4}",rejected
+22,164,give,Luis,Priya,"{""food"": 2}",{},accepted
+23,179,trade,Nikos,Jalen,"{""coins"": 5}","{""food"": 4}",accepted
+23,178,trade,Ivan,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+23,173,give,Emeka,Ada,"{""food"": 2}",{},accepted
+23,174,trade,Luis,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+23,175,give,Priya,Ada,"{""food"": 2}",{},accepted
+23,177,trade,Ada,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+23,172,trade,Rosa,Jalen,"{""coins"": 5}","{""food"": 3}",accepted
+23,176,give,Chen,Ada,"{""food"": 2}",{},rejected
+23,171,trade,Sven,Priya,"{""wood"": 3}","{""food"": 3}",accepted
+24,187,trade,Bruno,Jalen,"{""wood"": 5}","{""food"": 5}",rejected
+24,183,trade,Luis,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+24,186,trade,Dalia,Priya,"{""coins"": 2}","{""food"": 3}",accepted
+24,184,give,Priya,Ada,"{""food"": 2}",{},accepted
+24,180,give,Hana,Ada,"{""food"": 2}",{},accepted
+24,185,trade,Wen,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+24,182,trade,Rosa,Freya,"{""coins"": 4}","{""food"": 3}",accepted
+24,181,trade,Sven,Priya,"{""wood"": 3}","{""food"": 3}",accepted
+25,191,trade,Wen,Freya,"{""coins"": 4}","{""food"": 3}",accepted
+25,194,trade,Nikos,Jalen,"{""coins"": 4}","{""food"": 4}",rejected
+25,193,trade,Ivan,Jalen,"{""wood"": 3}","{""food"": 2}",accepted
+25,188,trade,Sven,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+25,195,trade,Bruno,Jalen,"{""wood"": 5}","{""food"": 3}",accepted
+25,192,give,Uma,Luis,"{""food"": 2}",{},accepted
+25,189,trade,Luis,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+25,190,give,Ada,Luis,"{""food"": 2}",{},accepted
+26,201,trade,Dalia,Uma,"{""coins"": 4}","{""food"": 2}",rejected
+26,197,trade,Luis,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+26,203,trade,Bruno,Uma,"{""wood"": 5}","{""food"": 4}",rejected
+26,202,trade,Nikos,Jalen,"{""coins"": 5}","{""food"": 4}",accepted
+26,198,trade,Priya,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+26,196,give,Emeka,Luis,"{""food"": 2}",{},accepted
+26,199,give,Ada,Wen,"{""food"": 2}",{},accepted
+26,200,trade,Wen,Freya,"{""coins"": 4}","{""food"": 3}",accepted
+27,213,trade,Tariq,Maya,"{""coins"": 5}","{""food"": 3}",accepted
+27,212,trade,Nikos,Freya,"{""coins"": 5}","{""food"": 3}",accepted
+27,204,give,Hana,Priya,"{""food"": 2}",{},accepted
+27,206,trade,Rosa,Maya,"{""coins"": 4}","{""food"": 3}",accepted
+27,205,trade,Sven,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+27,214,trade,Bruno,Jalen,"{""wood"": 5}","{""food"": 3}",accepted
+27,209,trade,Priya,Maya,"{""coins"": 3}","{""food"": 3}",rejected
+27,211,trade,Dalia,Freya,"{""coins"": 3}","{""food"": 2}",accepted
+27,210,trade,Ivan,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+27,207,give,Emeka,Ivan,"{""food"": 2}",{},accepted
+27,208,give,Luis,Priya,"{""food"": 2}",{},accepted
+28,216,trade,Sven,Chen,"{""wood"": 3}","{""food"": 3}",accepted
+28,221,trade,Dalia,Maya,"{""coins"": 3}","{""food"": 3}",accepted
+28,217,give,Luis,Dalia,"{""food"": 2}",{},accepted
+28,222,trade,Yara,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+28,220,trade,Ivan,Jalen,"{""wood"": 3}","{""food"": 2}",accepted
+28,218,give,Chen,Ivan,"{""food"": 2}",{},accepted
+28,215,give,Hana,Ivan,"{""food"": 2}",{},accepted
+28,224,trade,Bruno,Maya,"{""wood"": 5}","{""food"": 4}",accepted
+28,223,trade,Tariq,Maya,"{""coins"": 4}","{""food"": 3}",accepted
+28,219,trade,Ada,Maya,"{""wood"": 3}","{""food"": 3}",accepted
+29,226,give,Emeka,Yara,"{""food"": 2}",{},accepted
+29,229,trade,Yara,Freya,"{""wood"": 4}","{""food"": 3}",accepted
+29,225,trade,Sven,Jalen,"{""wood"": 3}","{""food"": 2}",accepted
+29,228,trade,Wen,Maya,"{""wood"": 2}","{""food"": 2}",rejected
+29,227,trade,Ada,Maya,"{""wood"": 4}","{""food"": 3}",accepted
+29,230,trade,Tariq,Maya,"{""coins"": 4}","{""food"": 3}",accepted
+30,231,give,Hana,Luis,"{""food"": 2}",{},unresolved
+30,232,give,Rosa,Luis,"{""food"": 2}",{},unresolved
+30,233,trade,Luis,Freya,"{""wood"": 3}","{""food"": 3}",unresolved
+30,234,give,Chen,Luis,"{""food"": 2}",{},unresolved
+30,235,trade,Ada,Jalen,"{""wood"": 3}","{""food"": 3}",unresolved
+30,236,trade,Wen,Maya,"{""wood"": 3}","{""food"": 3}",unresolved

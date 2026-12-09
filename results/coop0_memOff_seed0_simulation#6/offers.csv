@@ -1,0 +1,36 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+2,3,trade,Wen,Uma,"{""wood"": 2}","{""food"": 3}",rejected
+2,1,trade,Nikos,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+2,2,trade,Priya,Yara,"{""wood"": 2}","{""food"": 2}",rejected
+3,5,trade,Jalen,Freya,"{""wood"": 3}","{""food"": 3}",accepted
+3,4,trade,Priya,Maya,"{""wood"": 2}","{""food"": 2}",accepted
+3,8,trade,Dalia,Yara,"{""wood"": 2}","{""food"": 3}",rejected
+3,10,trade,Gus,Maya,"{""wood"": 3}","{""food"": 3}",accepted
+3,6,trade,Sven,Freya,"{""wood"": 2}","{""food"": 3}",rejected
+3,7,trade,Tariq,Maya,"{""wood"": 3}","{""food"": 2}",accepted
+3,9,trade,Chen,Ivan,"{""wood"": 2}","{""food"": 2}",rejected
+4,13,trade,Emeka,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+4,15,trade,Gus,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+4,14,trade,Viktor,Ivan,"{""wood"": 4}","{""food"": 3}",accepted
+4,12,trade,Jalen,Maya,"{""wood"": 3}","{""food"": 3}",rejected
+4,11,trade,Bruno,Maya,"{""coins"": 4}","{""food"": 3}",accepted
+5,16,trade,Nikos,Luis,"{""wood"": 2}","{""food"": 2}",rejected
+5,18,trade,Jalen,Yara,"{""wood"": 3}","{""food"": 3}",rejected
+5,19,trade,Dalia,Yara,"{""wood"": 3}","{""food"": 3}",rejected
+5,20,trade,Viktor,Maya,"{""wood"": 5}","{""food"": 3}",accepted
+5,21,trade,Gus,Maya,"{""wood"": 2}","{""food"": 3}",rejected
+5,17,trade,Quinn,Yara,"{""wood"": 3}","{""food"": 3}",rejected
+6,23,trade,Priya,Yara,"{""coins"": 4}","{""food"": 2}",failed
+6,27,trade,Gus,Yara,"{""wood"": 3}","{""food"": 3}",rejected
+6,22,trade,Bruno,Ivan,"{""coins"": 3}","{""food"": 2}",accepted
+6,25,trade,Dalia,Yara,"{""wood"": 2}","{""food"": 2}",rejected
+6,24,trade,Yara,Bruno,"{""food"": 3}","{""coins"": 5}",accepted
+6,26,trade,Viktor,Ivan,"{""wood"": 3}","{""food"": 3}",rejected
+7,29,trade,Viktor,Kira,"{""wood"": 3}","{""food"": 3}",rejected
+7,28,trade,Sven,Ivan,"{""wood"": 3}","{""food"": 3}",rejected
+8,30,trade,Bruno,Maya,"{""wood"": 2}","{""food"": 3}",rejected
+13,31,trade,Emeka,Yara,"{""wood"": 2, ""coins"": 1}","{""food"": 3}",failed
+14,32,trade,Tariq,Luis,"{""wood"": 2}","{""food"": 2}",failed
+17,33,trade,Bruno,Freya,"{""coins"": 3}","{""food"": 2}",failed
+22,34,trade,Dalia,Freya,"{""coins"": 3}","{""food"": 3}",accepted
+25,35,trade,Dalia,Uma,"{""coins"": 2}","{""food"": 2}",rejected

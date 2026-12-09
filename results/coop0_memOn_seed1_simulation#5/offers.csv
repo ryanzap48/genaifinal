@@ -1,0 +1,32 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+2,1,trade,Priya,Omar,"{""wood"": 3}","{""food"": 3}",rejected
+2,4,trade,Gus,Nikos,"{""coins"": 3}","{""food"": 2}",accepted
+2,3,trade,Tariq,Nikos,"{""wood"": 2}","{""food"": 2}",accepted
+2,2,trade,Wen,Emeka,"{""wood"": 3}","{""food"": 3}",rejected
+3,13,trade,Viktor,Hana,"{""wood"": 3}","{""food"": 2}",accepted
+3,7,trade,Priya,Ivan,"{""wood"": 2}","{""food"": 2}",accepted
+3,8,trade,Wen,Nikos,"{""wood"": 3}","{""food"": 2}",accepted
+3,11,trade,Ada,Emeka,"{""wood"": 3}","{""food"": 3}",rejected
+3,6,trade,Dalia,Hana,"{""wood"": 3}","{""food"": 2}",accepted
+3,9,trade,Tariq,Omar,"{""wood"": 2}","{""food"": 2}",accepted
+3,10,trade,Bruno,Emeka,"{""wood"": 3}","{""food"": 2}",accepted
+3,5,trade,Sven,Ivan,"{""wood"": 2}","{""food"": 2}",rejected
+3,12,trade,Kira,Hana,"{""wood"": 3}","{""food"": 3}",rejected
+4,18,trade,Gus,Nikos,"{""coins"": 3}","{""food"": 2}",accepted
+4,20,trade,Freya,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+4,14,trade,Sven,Jalen,"{""wood"": 2}","{""food"": 2}",rejected
+4,17,trade,Ada,Nikos,"{""wood"": 3}","{""food"": 2}",accepted
+4,16,trade,Tariq,Nikos,"{""wood"": 2}","{""food"": 2}",rejected
+4,15,trade,Dalia,Jalen,"{""wood"": 3}","{""food"": 3}",rejected
+4,19,trade,Kira,Hana,"{""wood"": 3}","{""food"": 3}",rejected
+5,24,trade,Viktor,Hana,"{""wood"": 3}","{""food"": 2}",accepted
+5,23,trade,Freya,Nikos,"{""wood"": 3}","{""food"": 3}",accepted
+5,22,trade,Ada,Hana,"{""wood"": 4}","{""food"": 3}",accepted
+5,21,trade,Tariq,Hana,"{""wood"": 2}","{""food"": 2}",rejected
+6,25,trade,Freya,Ivan,"{""wood"": 2, ""coins"": 2}","{""food"": 3}",accepted
+8,26,trade,Sven,Nikos,"{""wood"": 2}","{""food"": 2}",rejected
+8,29,trade,Viktor,Hana,"{""wood"": 3}","{""food"": 2}",accepted
+8,27,trade,Bruno,Nikos,"{""wood"": 3}","{""food"": 2}",accepted
+8,28,trade,Freya,Hana,"{""coins"": 2}","{""food"": 2}",rejected
+10,30,trade,Kira,Emeka,"{""wood"": 2}","{""food"": 2}",rejected
+23,31,trade,Viktor,Jalen,"{""wood"": 2}","{""food"": 2}",rejected

@@ -1,0 +1,123 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+1,1,trade,Hana,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+1,2,trade,Bruno,Uma,"{""wood"": 2}","{""food"": 2}",accepted
+1,3,trade,Emeka,Maya,"{""wood"": 2}","{""food"": 2}",accepted
+2,7,trade,Bruno,Kira,"{""wood"": 2}","{""food"": 2}",rejected
+2,11,trade,Emeka,Uma,"{""coins"": 2}","{""food"": 3}",rejected
+2,12,trade,Sven,Uma,"{""wood"": 3}","{""food"": 3}",rejected
+2,10,trade,Dalia,Kira,"{""coins"": 3}","{""food"": 3}",accepted
+2,9,trade,Priya,Kira,"{""coins"": 3}","{""food"": 2}",accepted
+2,8,trade,Chen,Uma,"{""wood"": 3}","{""food"": 3}",rejected
+2,6,trade,Hana,Kira,"{""wood"": 3}","{""food"": 3}",rejected
+2,4,trade,Ivan,Uma,"{""wood"": 2}","{""food"": 2}",accepted
+2,5,trade,Quinn,Kira,"{""wood"": 3}","{""food"": 3}",accepted
+3,15,trade,Hana,Freya,"{""wood"": 3}","{""food"": 3}",accepted
+3,17,trade,Chen,Kira,"{""wood"": 3}","{""food"": 3}",rejected
+3,20,trade,Emeka,Tariq,"{""coins"": 3}","{""food"": 2}",accepted
+3,16,trade,Bruno,Rosa,"{""wood"": 2}","{""food"": 2}",accepted
+3,13,trade,Ivan,Tariq,"{""coins"": 2}","{""food"": 2}",accepted
+3,19,trade,Maya,Tariq,"{""wood"": 3}","{""food"": 3}",accepted
+3,14,trade,Ada,Tariq,"{""coins"": 3}","{""food"": 2}",accepted
+3,18,trade,Yara,Kira,"{""wood"": 3}","{""food"": 3}",accepted
+4,22,trade,Luis,Tariq,"{""coins"": 4}","{""food"": 3}",rejected
+4,21,trade,Ivan,Rosa,"{""coins"": 3}","{""food"": 3}",accepted
+4,23,trade,Quinn,Gus,"{""coins"": 3}","{""food"": 2}",failed
+4,28,trade,Sven,Tariq,"{""wood"": 3}","{""food"": 2}",rejected
+4,26,trade,Dalia,Tariq,"{""coins"": 3}","{""food"": 2}",failed
+4,24,trade,Chen,Rosa,"{""wood"": 3}","{""food"": 3}",accepted
+4,25,trade,Priya,Tariq,"{""coins"": 3}","{""food"": 2}",accepted
+4,27,trade,Maya,Tariq,"{""wood"": 4}","{""food"": 4}",rejected
+5,34,trade,Bruno,Gus,"{""coins"": 3}","{""food"": 2}",failed
+5,32,give,Omar,Dalia,"{""food"": 2}",{},accepted
+5,30,trade,Luis,Rosa,"{""coins"": 4}","{""food"": 3}",accepted
+5,35,trade,Chen,Omar,"{""wood"": 3}","{""food"": 3}",accepted
+5,36,trade,Priya,Rosa,"{""wood"": 2}","{""food"": 2}",rejected
+5,39,trade,Emeka,Gus,"{""coins"": 2}","{""food"": 2}",accepted
+5,29,trade,Ivan,Gus,"{""coins"": 2}","{""food"": 2}",accepted
+5,37,trade,Dalia,Rosa,"{""wood"": 1, ""coins"": 1}","{""food"": 2}",rejected
+5,33,trade,Hana,Uma,"{""wood"": 3}","{""food"": 3}",failed
+5,38,trade,Maya,Gus,"{""wood"": 4}","{""food"": 3}",accepted
+5,31,trade,Ada,Rosa,"{""wood"": 2}","{""food"": 2}",failed
+5,40,trade,Sven,Omar,"{""wood"": 3}","{""food"": 2}",accepted
+6,41,trade,Ivan,Uma,"{""wood"": 2}","{""food"": 2}",accepted
+6,42,trade,Chen,Gus,"{""coins"": 4}","{""food"": 2}",accepted
+6,43,give,Freya,Dalia,"{""food"": 3}",{},accepted
+6,44,trade,Maya,Gus,"{""wood"": 3}","{""food"": 3}",rejected
+7,45,trade,Ivan,Uma,"{""wood"": 2}","{""food"": 2}",accepted
+7,46,trade,Luis,Uma,"{""coins"": 3}","{""food"": 2}",accepted
+7,47,trade,Maya,Gus,"{""coins"": 3}","{""food"": 2}",accepted
+8,48,trade,Chen,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+8,49,trade,Dalia,Tariq,"{""coins"": 3}","{""food"": 2}",failed
+9,53,trade,Maya,Kira,"{""wood"": 3}","{""food"": 3}",rejected
+9,51,give,Rosa,Ivan,"{""food"": 2}",{},accepted
+9,52,give,Freya,Yara,"{""food"": 3}",{},accepted
+9,50,give,Tariq,Yara,"{""food"": 3}",{},accepted
+9,54,give,Kira,Quinn,"{""food"": 4}",{},accepted
+10,55,give,Tariq,Yara,"{""food"": 3}",{},accepted
+10,58,give,Gus,Yara,"{""food"": 3}",{},accepted
+10,56,trade,Luis,Tariq,"{""wood"": 3}","{""food"": 2}",failed
+10,57,give,Omar,Ivan,"{""food"": 2}",{},accepted
+11,59,give,Kira,Chen,"{""food"": 2}",{},accepted
+12,62,give,Rosa,Sven,"{""food"": 2}",{},accepted
+12,63,give,Freya,Ivan,"{""food"": 3}",{},accepted
+12,60,trade,Ivan,Uma,"{""wood"": 2}","{""food"": 2}",accepted
+12,61,give,Uma,Ivan,"{""food"": 4}",{},accepted
+12,64,give,Yara,Hana,"{""food"": 2}",{},accepted
+13,65,trade,Yara,Uma,"{""wood"": 2}","{""food"": 3}",rejected
+14,68,trade,Yara,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+14,66,give,Omar,Bruno,"{""food"": 3}",{},accepted
+14,67,give,Rosa,Maya,"{""food"": 2}",{},accepted
+14,69,give,Gus,Maya,"{""food"": 3}",{},accepted
+15,73,give,Gus,Chen,"{""food"": 2}",{},accepted
+15,72,trade,Quinn,Rosa,"{""wood"": 2}","{""food"": 2}",rejected
+15,70,give,Tariq,Chen,"{""food"": 2}",{},accepted
+15,71,trade,Ivan,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+16,74,trade,Ivan,Kira,"{""wood"": 3}","{""food"": 3}",accepted
+16,76,trade,Yara,Kira,"{""wood"": 3}","{""food"": 3}",failed
+16,77,give,Kira,Hana,"{""food"": 3}",{},accepted
+16,75,give,Omar,Hana,"{""food"": 2}",{},accepted
+17,80,trade,Maya,Freya,"{""wood"": 3}","{""food"": 3}",failed
+17,78,trade,Chen,Ivan,"{""wood"": 2}","{""food"": 2}",accepted
+17,79,give,Freya,Yara,"{""food"": 3}",{},accepted
+18,82,trade,Hana,Ivan,"{""wood"": 3}","{""food"": 3}",rejected
+18,83,trade,Bruno,Tariq,"{""coins"": 1}","{""food"": 2}",rejected
+18,84,give,Rosa,Quinn,"{""food"": 2}",{},accepted
+18,81,give,Tariq,Quinn,"{""food"": 2}",{},accepted
+19,85,trade,Ivan,Uma,"{""wood"": 3}","{""food"": 3}",rejected
+19,87,trade,Yara,Omar,"{""wood"": 2}","{""food"": 2}",rejected
+19,86,trade,Hana,Uma,"{""wood"": 3}","{""food"": 2}",failed
+20,88,trade,Quinn,Uma,"{""wood"": 2}","{""food"": 2}",accepted
+20,91,give,Freya,Sven,"{""food"": 3}",{},accepted
+20,92,give,Kira,Sven,"{""food"": 3}",{},accepted
+20,90,give,Rosa,Yara,"{""food"": 2}",{},accepted
+20,89,give,Omar,Yara,"{""food"": 2}",{},accepted
+21,93,give,Gus,Hana,"{""food"": 3}",{},accepted
+22,96,trade,Yara,Kira,"{""wood"": 3}","{""food"": 3}",accepted
+22,95,give,Freya,Quinn,"{""food"": 2}",{},accepted
+22,97,trade,Sven,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+22,94,give,Tariq,Chen,"{""food"": 2}",{},accepted
+23,98,give,Tariq,Yara,"{""food"": 2}",{},accepted
+23,100,trade,Hana,Omar,"{""wood"": 3}","{""food"": 2}",rejected
+23,101,give,Gus,Ivan,"{""food"": 2}",{},accepted
+23,99,give,Omar,Maya,"{""food"": 2}",{},accepted
+24,103,trade,Quinn,Uma,"{""wood"": 2}","{""food"": 2}",accepted
+24,104,give,Kira,Ivan,"{""food"": 3}",{},accepted
+24,102,give,Tariq,Ivan,"{""food"": 2}",{},accepted
+25,107,trade,Yara,Uma,"{""wood"": 3}","{""food"": 3}",rejected
+25,108,trade,Sven,Uma,"{""wood"": 3}","{""food"": 3}",rejected
+25,106,give,Freya,Chen,"{""food"": 2}",{},accepted
+25,105,give,Rosa,Hana,"{""food"": 2}",{},accepted
+26,110,give,Omar,Yara,"{""food"": 2}",{},accepted
+26,111,give,Gus,Sven,"{""food"": 3}",{},accepted
+26,109,trade,Ivan,Rosa,"{""wood"": 3}","{""food"": 3}",accepted
+27,112,trade,Ivan,Uma,"{""wood"": 3}","{""food"": 2}",accepted
+27,113,trade,Chen,Uma,"{""wood"": 3}","{""food"": 2}",rejected
+28,117,trade,Sven,Gus,"{""wood"": 3}","{""food"": 3}",rejected
+28,114,give,Omar,Quinn,"{""food"": 2}",{},accepted
+28,116,give,Freya,Quinn,"{""food"": 2}",{},accepted
+28,115,trade,Hana,Uma,"{""wood"": 2}","{""food"": 2}",failed
+29,118,give,Tariq,Ivan,"{""food"": 2}",{},accepted
+29,119,give,Rosa,Quinn,"{""food"": 3}",{},accepted
+29,120,give,Kira,Ada,"{""food"": 3}",{},accepted
+30,121,give,Uma,Ivan,"{""food"": 4}",{},unresolved
+30,122,give,Kira,Hana,"{""food"": 3}",{},unresolved

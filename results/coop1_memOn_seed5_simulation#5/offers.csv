@@ -1,0 +1,75 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+1,1,trade,Hana,Gus,"{""wood"": 3}","{""food"": 3}",rejected
+1,2,trade,Bruno,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+1,3,trade,Emeka,Uma,"{""wood"": 3}","{""food"": 3}",rejected
+2,7,trade,Bruno,Kira,"{""wood"": 3}","{""food"": 2}",accepted
+2,11,trade,Dalia,Kira,"{""wood"": 2}","{""food"": 2}",rejected
+2,12,trade,Sven,Tariq,"{""wood"": 3}","{""food"": 3}",accepted
+2,10,trade,Yara,Omar,"{""wood"": 2}","{""food"": 2}",rejected
+2,9,trade,Priya,Kira,"{""coins"": 4}","{""food"": 2}",accepted
+2,8,trade,Chen,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+2,6,trade,Hana,Kira,"{""wood"": 3}","{""food"": 2}",rejected
+2,4,trade,Ivan,Omar,"{""wood"": 2}","{""food"": 2}",accepted
+2,5,trade,Quinn,Uma,"{""wood"": 3}","{""food"": 2}",accepted
+3,15,trade,Hana,Freya,"{""wood"": 2}","{""food"": 2}",failed
+3,17,trade,Priya,Tariq,"{""wood"": 2}","{""food"": 2}",accepted
+3,20,trade,Sven,Gus,"{""wood"": 3}","{""food"": 2}",accepted
+3,16,trade,Chen,Uma,"{""wood"": 3}","{""food"": 3}",accepted
+3,13,trade,Ivan,Freya,"{""wood"": 3}","{""food"": 3}",rejected
+3,19,trade,Emeka,Rosa,"{""wood"": 2}","{""food"": 2}",accepted
+3,14,trade,Ada,Omar,"{""coins"": 3}","{""food"": 2}",accepted
+3,18,trade,Maya,Uma,"{""wood"": 4}","{""food"": 3}",accepted
+4,21,trade,Luis,Gus,"{""wood"": 2}","{""food"": 2}",rejected
+4,23,trade,Chen,Rosa,"{""wood"": 4}","{""food"": 3}",accepted
+4,22,trade,Quinn,Uma,"{""wood"": 2, ""coins"": 2}","{""food"": 2}",accepted
+4,25,trade,Emeka,Kira,"{""wood"": 2}","{""food"": 2}",rejected
+4,24,trade,Maya,Kira,"{""wood"": 3}","{""food"": 2}",accepted
+5,26,trade,Ada,Omar,"{""coins"": 2}","{""food"": 2}",failed
+5,29,trade,Maya,Omar,"{""wood"": 3}","{""food"": 3}",rejected
+5,28,trade,Dalia,Gus,"{""wood"": 2}","{""food"": 2}",rejected
+5,30,trade,Emeka,Gus,"{""wood"": 2}","{""food"": 2}",failed
+5,27,trade,Chen,Uma,"{""wood"": 3}","{""food"": 2}",accepted
+5,31,trade,Sven,Tariq,"{""coins"": 3}","{""food"": 2}",accepted
+6,35,trade,Maya,Rosa,"{""wood"": 3}","{""food"": 2}",accepted
+6,33,trade,Luis,Kira,"{""wood"": 2}","{""food"": 2}",accepted
+6,32,trade,Ivan,Rosa,"{""wood"": 2}","{""food"": 2}",accepted
+6,34,trade,Priya,Freya,"{""coins"": 4}","{""food"": 2}",failed
+7,37,trade,Quinn,Uma,"{""wood"": 2}","{""food"": 2}",rejected
+7,36,trade,Luis,Freya,"{""wood"": 3}","{""food"": 3}",accepted
+7,38,trade,Maya,Gus,"{""wood"": 2}","{""food"": 2}",accepted
+8,39,trade,Chen,Uma,"{""wood"": 3}","{""food"": 2}",accepted
+8,40,trade,Sven,Gus,"{""wood"": 2}","{""food"": 2}",failed
+9,41,trade,Maya,Rosa,"{""wood"": 3}","{""food"": 2}",failed
+10,42,trade,Yara,Rosa,"{""coins"": 1}","{""food"": 1}",failed
+15,43,give,Kira,Ivan,"{""food"": 3}",{},accepted
+17,44,trade,Ivan,Omar,"{""wood"": 2}","{""food"": 2}",failed
+18,45,give,Tariq,Hana,"{""food"": 4}",{},accepted
+18,48,give,Kira,Ivan,"{""food"": 3}",{},accepted
+18,47,give,Gus,Ivan,"{""food"": 3}",{},accepted
+18,46,give,Rosa,Gus,"{""food"": 3}",{},accepted
+20,49,give,Tariq,Hana,"{""food"": 4}",{},accepted
+20,50,trade,Hana,Gus,"{""wood"": 3}","{""food"": 3}",accepted
+20,51,give,Kira,Ivan,"{""food"": 3}",{},accepted
+21,52,give,Freya,Tariq,"{""food"": 5}",{},accepted
+21,53,give,Kira,Ivan,"{""food"": 3}",{},accepted
+22,54,give,Omar,Yara,"{""food"": 5}",{},accepted
+22,55,give,Freya,Quinn,"{""food"": 5}",{},accepted
+23,57,trade,Hana,Tariq,"{""wood"": 3}","{""food"": 3}",accepted
+23,56,trade,Ivan,Freya,"{""wood"": 3}","{""food"": 2}",accepted
+23,58,give,Kira,Ivan,"{""food"": 3}",{},accepted
+24,59,trade,Ivan,Tariq,"{""wood"": 3}","{""food"": 3}",accepted
+24,60,trade,Quinn,Gus,"{""wood"": 2}","{""food"": 2}",accepted
+24,61,trade,Hana,Omar,"{""wood"": 3}","{""food"": 3}",accepted
+25,62,trade,Yara,Omar,"{""wood"": 3}","{""food"": 2}",failed
+26,63,give,Uma,Hana,"{""food"": 5}",{},accepted
+26,65,give,Kira,Ivan,"{""food"": 3}",{},accepted
+26,64,give,Freya,Ivan,"{""food"": 3}",{},accepted
+27,66,give,Ivan,Kira,"{""wood"": 3}",{},accepted
+27,67,give,Kira,Ivan,"{""food"": 3}",{},accepted
+28,69,trade,Hana,Tariq,"{""wood"": 3}","{""food"": 3}",accepted
+28,68,give,Omar,Yara,"{""food"": 5}",{},accepted
+28,70,give,Gus,Tariq,"{""food"": 5}",{},accepted
+29,71,give,Uma,Yara,"{""food"": 5}",{},accepted
+29,72,trade,Hana,Kira,"{""wood"": 3}","{""food"": 3}",rejected
+30,73,give,Uma,Gus,"{""food"": 5}",{},unresolved
+30,74,trade,Hana,Tariq,"{""wood"": 3}","{""food"": 3}",unresolved

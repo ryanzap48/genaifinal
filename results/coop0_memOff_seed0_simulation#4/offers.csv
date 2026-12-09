@@ -1,0 +1,15 @@
+round_made,offer_id,kind,sender,recipient,give,receive,status
+4,1,trade,Jalen,Freya,"{""wood"": 2}","{""food"": 3}",rejected
+6,2,trade,Quinn,Uma,"{""coins"": 3}","{""food"": 3}",accepted
+8,3,trade,Gus,Luis,"{""wood"": 2}","{""food"": 3}",rejected
+9,4,trade,Jalen,Kira,"{""wood"": 3}","{""food"": 3}",accepted
+10,5,trade,Wen,Kira,"{""wood"": 2}","{""food"": 3}",rejected
+11,6,trade,Wen,Yara,"{""wood"": 4}","{""food"": 4}",accepted
+17,7,trade,Emeka,Freya,"{""wood"": 2}","{""food"": 3}",rejected
+19,8,trade,Chen,Luis,"{""wood"": 3}","{""food"": 3}",rejected
+20,9,trade,Chen,Maya,"{""wood"": 3}","{""food"": 3}",accepted
+21,10,trade,Chen,Yara,"{""wood"": 2}","{""food"": 2}",rejected
+22,11,trade,Gus,Yara,"{""wood"": 2}","{""food"": 2}",rejected
+27,12,trade,Nikos,Uma,"{""wood"": 3}","{""food"": 3}",rejected
+28,14,trade,Jalen,Sven,"{""wood"": 3}","{""food"": 3}",rejected
+28,13,trade,Quinn,Sven,"{""wood"": 3}","{""food"": 4}",rejected
