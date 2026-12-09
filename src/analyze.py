@@ -459,12 +459,11 @@ def fig_targeting(runs, path, note):
             vals = runs[runs["environment"] == env][col].dropna()
             key = "visible" if "information" in env.lower() else "hidden"
             ax.scatter([i] * len(vals), vals, s=22, color=VIS_COLORS[key], alpha=0.5, zorder=2)
-            if len(vals):
-                ax.hlines(vals.mean(), i - 0.3, i + 0.3, color=VIS_COLORS[key], lw=2.5, zorder=3)
         ax.axhline(0.5, color=TEXT_LIGHT, lw=1, ls="--")
         ax.set_xticks(range(len(ENV_ORDER)), [SHORT[e] for e in ENV_ORDER], rotation=20, ha="right")
         ax.set_title(title)
         ax.set_ylim(0, 1)
+        ax.set_yticks([i / 10 for i in range(11)])      # 0.0, 0.1, ..., 1.0
         ax.grid(axis="x", visible=False)
     axes[0].set_ylabel("Wealth rank of target\n(0 = poorest, 1 = richest)")
     handles = [plt.Line2D([], [], marker="o", ls="", color=c, label=f"inventories {k}")
