@@ -1,0 +1,66 @@
+Paired comparisons between environments.
+Each pair matches the same 6 conditions (same cooperation ratio, memory and seed),
+so n = 6 pairs. With so few pairs, treat p-values as rough evidence, not proof.
+
+=== final_gini ===
+  Information (baseline rules)       Baseline 0.479 -> Information 0.342  (change -0.138, higher in 0/6 pairs, paired t p=0.004)
+  Information (profitable theft)     Profitable theft 0.425 -> Profitable theft + information 0.230  (change -0.195, higher in 0/6 pairs, paired t p=0.003)
+  Information (scarcity)             Scarcity 0.663 -> Scarcity + information 0.670  (change +0.008, higher in 4/6 pairs, paired t p=0.501)
+  Profitable theft (hidden)          Baseline 0.479 -> Profitable theft 0.425  (change -0.054, higher in 0/6 pairs, paired t p=0.044)
+  Profitable theft (visible)         Information 0.342 -> Profitable theft + information 0.230  (change -0.111, higher in 0/6 pairs, paired t p=0.014)
+  Scarcity (hidden)                  Baseline 0.479 -> Scarcity 0.663  (change +0.183, higher in 6/6 pairs, paired t p=0.000)
+  Scarcity (visible)                 Information 0.342 -> Scarcity + information 0.670  (change +0.329, higher in 6/6 pairs, paired t p=0.000)
+
+=== coop_share ===
+  Information (baseline rules)       Baseline 0.878 -> Information 0.678  (change -0.200, higher in 0/6 pairs, paired t p=0.003)
+  Information (profitable theft)     Profitable theft 0.729 -> Profitable theft + information 0.348  (change -0.381, higher in 0/6 pairs, paired t p=0.002)
+  Information (scarcity)             Scarcity 0.414 -> Scarcity + information 0.370  (change -0.044, higher in 2/6 pairs, paired t p=0.088)
+  Profitable theft (hidden)          Baseline 0.878 -> Profitable theft 0.729  (change -0.149, higher in 1/6 pairs, paired t p=0.058)
+  Profitable theft (visible)         Information 0.678 -> Profitable theft + information 0.348  (change -0.330, higher in 1/6 pairs, paired t p=0.046)
+  Scarcity (hidden)                  Baseline 0.878 -> Scarcity 0.414  (change -0.464, higher in 0/6 pairs, paired t p=0.008)
+  Scarcity (visible)                 Information 0.678 -> Scarcity + information 0.370  (change -0.308, higher in 2/6 pairs, paired t p=0.039)
+
+=== steals_per_100 ===
+  Information (baseline rules)       Baseline 0.167 -> Information 0.556  (change +0.389, higher in 3/6 pairs, paired t p=0.116)
+  Information (profitable theft)     Profitable theft 5.611 -> Profitable theft + information 32.611  (change +27.000, higher in 4/6 pairs, paired t p=0.045)
+  Information (scarcity)             Scarcity 8.056 -> Scarcity + information 15.361  (change +7.306, higher in 5/6 pairs, paired t p=0.066)
+  Profitable theft (hidden)          Baseline 0.167 -> Profitable theft 5.611  (change +5.444, higher in 4/6 pairs, paired t p=0.042)
+  Profitable theft (visible)         Information 0.556 -> Profitable theft + information 32.611  (change +32.056, higher in 4/6 pairs, paired t p=0.044)
+  Scarcity (hidden)                  Baseline 0.167 -> Scarcity 8.056  (change +7.889, higher in 5/6 pairs, paired t p=0.073)
+  Scarcity (visible)                 Information 0.556 -> Scarcity + information 15.361  (change +14.806, higher in 5/6 pairs, paired t p=0.056)
+
+=== gifts_per_100 ===
+  Information (baseline rules)       Baseline 0.250 -> Information 9.694  (change +9.444, higher in 4/6 pairs, paired t p=0.032)
+  Information (profitable theft)     Profitable theft 0.333 -> Profitable theft + information 7.083  (change +6.750, higher in 4/6 pairs, paired t p=0.051)
+  Information (scarcity)             Scarcity 1.444 -> Scarcity + information 4.306  (change +2.861, higher in 4/6 pairs, paired t p=0.027)
+  Profitable theft (hidden)          Baseline 0.250 -> Profitable theft 0.333  (change +0.083, higher in 3/6 pairs, paired t p=0.646)
+  Profitable theft (visible)         Information 9.694 -> Profitable theft + information 7.083  (change -2.611, higher in 0/6 pairs, paired t p=0.101)
+  Scarcity (hidden)                  Baseline 0.250 -> Scarcity 1.444  (change +1.194, higher in 4/6 pairs, paired t p=0.084)
+  Scarcity (visible)                 Information 9.694 -> Scarcity + information 4.306  (change -5.389, higher in 0/6 pairs, paired t p=0.037)
+
+=== hungry_per_100 ===
+  Information (baseline rules)       Baseline 5.639 -> Information 5.111  (change -0.528, higher in 4/6 pairs, paired t p=0.718)
+  Information (profitable theft)     Profitable theft 2.833 -> Profitable theft + information 3.972  (change +1.139, higher in 3/6 pairs, paired t p=0.558)
+  Information (scarcity)             Scarcity 49.917 -> Scarcity + information 42.806  (change -7.111, higher in 0/6 pairs, paired t p=0.001)
+  Profitable theft (hidden)          Baseline 5.639 -> Profitable theft 2.833  (change -2.806, higher in 1/6 pairs, paired t p=0.086)
+  Profitable theft (visible)         Information 5.111 -> Profitable theft + information 3.972  (change -1.139, higher in 2/6 pairs, paired t p=0.414)
+  Scarcity (hidden)                  Baseline 5.639 -> Scarcity 49.917  (change +44.278, higher in 6/6 pairs, paired t p=0.000)
+  Scarcity (visible)                 Information 5.111 -> Scarcity + information 42.806  (change +37.694, higher in 6/6 pairs, paired t p=0.000)
+
+=== steal_target_pct ===
+  Information (baseline rules)       Baseline 0.901 -> Information 0.822  (change -0.079, higher in 0/3 pairs, paired t p=0.141)
+  Information (profitable theft)     Profitable theft 0.693 -> Profitable theft + information 0.881  (change +0.187, higher in 4/4 pairs, paired t p=0.002)
+  Information (scarcity)             Scarcity 0.821 -> Scarcity + information 0.927  (change +0.106, higher in 5/5 pairs, paired t p=0.001)
+  Profitable theft (hidden)          Baseline 0.901 -> Profitable theft 0.697  (change -0.204, higher in 0/3 pairs, paired t p=0.094)
+  Profitable theft (visible)         Information 0.825 -> Profitable theft + information 0.881  (change +0.056, higher in 3/4 pairs, paired t p=0.308)
+  Scarcity (hidden)                  Baseline 0.901 -> Scarcity 0.811  (change -0.090, higher in 1/3 pairs, paired t p=0.253)
+  Scarcity (visible)                 Information 0.825 -> Scarcity + information 0.921  (change +0.096, higher in 4/4 pairs, paired t p=0.059)
+
+=== gift_target_pct ===
+  Information (baseline rules)       Baseline 0.682 -> Information 0.175  (change -0.507, higher in 0/4 pairs, paired t p=0.004)
+  Information (profitable theft)     Profitable theft 0.627 -> Profitable theft + information 0.144  (change -0.483, higher in 0/3 pairs, paired t p=0.118)
+  Information (scarcity)             Scarcity 0.478 -> Scarcity + information 0.240  (change -0.238, higher in 0/4 pairs, paired t p=0.004)
+  Profitable theft (hidden)          Baseline 0.648 -> Profitable theft 0.627  (change -0.021, higher in 1/3 pairs, paired t p=0.935)
+  Profitable theft (visible)         Information 0.175 -> Profitable theft + information 0.140  (change -0.035, higher in 1/4 pairs, paired t p=0.332)
+  Scarcity (hidden)                  Baseline 0.682 -> Scarcity 0.478  (change -0.204, higher in 1/4 pairs, paired t p=0.081)
+  Scarcity (visible)                 Information 0.175 -> Scarcity + information 0.240  (change +0.064, higher in 3/4 pairs, paired t p=0.122)

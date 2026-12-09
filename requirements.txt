@@ -1,9 +1,6 @@
 google-genai
 python-dotenv
-random
-json
-re
-os
-csv
-statsmodels
 anthropic
+pandas
+matplotlib
+statsmodels

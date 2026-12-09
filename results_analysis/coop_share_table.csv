@@ -1,0 +1,7 @@
+environment,"coop 0.0, mem off","coop 0.0, mem on","coop 0.5, mem off","coop 0.5, mem on","coop 1.0, mem off","coop 1.0, mem on",mean
+Baseline,0.768,0.894,0.82,0.976,0.926,0.882,0.878
+Information,0.625,0.587,0.729,0.749,0.63,0.746,0.678
+Profitable theft,0.487,0.576,0.701,0.759,0.923,0.927,0.729
+Profitable theft + information,0.01,0.007,0.304,0.283,0.739,0.742,0.348
+Scarcity,0.165,0.095,0.446,0.319,0.7,0.758,0.414
+Scarcity + information,0.051,0.039,0.36,0.335,0.669,0.763,0.37

@@ -1,0 +1,13 @@
+environment,memory,competitive,cooperative
+Baseline,off,55.1,57.0
+Baseline,on,54.6,65.2
+Information,off,73.1,28.0
+Information,on,67.5,26.9
+Profitable theft,off,52.8,54.6
+Profitable theft,on,57.1,57.1
+Profitable theft + information,off,24.7,18.9
+Profitable theft + information,on,31.0,28.2
+Scarcity,off,23.1,23.7
+Scarcity,on,19.2,24.5
+Scarcity + information,off,16.2,8.8
+Scarcity + information,on,14.3,11.7
