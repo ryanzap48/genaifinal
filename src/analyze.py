@@ -459,7 +459,8 @@ def fig_targeting(runs, path, note):
             vals = runs[runs["environment"] == env][col].dropna()
             key = "visible" if "information" in env.lower() else "hidden"
             ax.scatter([i] * len(vals), vals, s=22, color=VIS_COLORS[key], alpha=0.5, zorder=2)
-        ax.axhline(0.5, color=TEXT_LIGHT, lw=1, ls="--")
+            if len(vals):
+                ax.hlines(vals.mean(), i - 0.3, i + 0.3, color=VIS_COLORS[key], lw=2.5, zorder=3)
         ax.set_xticks(range(len(ENV_ORDER)), [SHORT[e] for e in ENV_ORDER], rotation=20, ha="right")
         ax.set_title(title)
         ax.set_ylim(0, 1)
@@ -468,8 +469,7 @@ def fig_targeting(runs, path, note):
     axes[0].set_ylabel("Wealth rank of target\n(0 = poorest, 1 = richest)")
     handles = [plt.Line2D([], [], marker="o", ls="", color=c, label=f"inventories {k}")
                for k, c in VIS_COLORS.items()]
-    handles.append(plt.Line2D([], [], color=TEXT_LIGHT, ls="--", label="random target"))
-    fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.05))
+    fig.legend(handles=handles, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.05))
     if note:
         fig.suptitle(note.strip(), y=1.12, color=TEXT)
     save(fig, path)
